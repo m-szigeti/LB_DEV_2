@@ -167,6 +167,14 @@ async function openModal({ mode = 'national' } = {}) {
     if (!context) return;
     builderMode = mode === 'aoi' ? 'aoi' : 'national';
 
+    if (context.isWeightSandboxLocked?.()) {
+        showModalError('Finish or delete the experimental weight sandbox before building a custom overall.');
+        syncModalChromeForMode();
+        const modal = document.getElementById('customOverallModal');
+        if (modal) modal.hidden = false;
+        return;
+    }
+
     if (builderMode === 'national') {
         // Avoid AOI selection mode / mutated styles interfering with national builder UX.
         clearAnalysisSelection();
@@ -181,14 +189,6 @@ async function openModal({ mode = 'national' } = {}) {
             if (modal) modal.hidden = false;
             return;
         }
-    }
-
-    if (context.isWeightSandboxLocked?.()) {
-        showModalError('Finish or delete the experimental weight sandbox before building a custom overall.');
-        syncModalChromeForMode();
-        const modal = document.getElementById('customOverallModal');
-        if (modal) modal.hidden = false;
-        return;
     }
 
     await ensureWeightsConfig();
@@ -256,7 +256,7 @@ async function renderThemeList(resolution) {
                             class="custom-overall-indicator-check"
                             id="${id}"
                             data-field="${escapeAttr(ind.field)}"
-                            checked
+                            disabled
                         >
                         <span>${escapeHtml(ind.label)}</span>
                     </label>
@@ -265,14 +265,13 @@ async function renderThemeList(resolution) {
             .join('');
 
         blocks.push(`
-            <div class="custom-overall-theme" data-theme-layer="${escapeAttr(theme.layerId)}">
+            <div class="custom-overall-theme is-theme-off" data-theme-layer="${escapeAttr(theme.layerId)}">
                 <div class="custom-overall-theme-header">
                     <label class="custom-overall-theme-label" for="${themeId}">
                         <input
                             type="checkbox"
                             class="custom-overall-theme-check"
                             id="${themeId}"
-                            checked
                         >
                         <span class="custom-overall-theme-title">
                             Theme ${theme.themeNumber} — ${escapeHtml(theme.title)}

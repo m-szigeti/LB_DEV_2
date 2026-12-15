@@ -79,103 +79,97 @@
         {
           "field": "Perceptions on quality of services: Electricity",
           "label": "Perceptions on quality of services: Electricity",
-          "defaultWeight": 0.064064,
+          "defaultWeight": 0.069167,
           "inverted": false
         },
         {
           "field": "Perceptions on quality of services: Waste Removal",
           "label": "Perceptions on quality of services: Waste Removal",
-          "defaultWeight": 0.073778,
+          "defaultWeight": 0.079655,
           "inverted": false
         },
         {
           "field": "Perceptions on quality of services: Water",
           "label": "Perceptions on quality of services: Water",
-          "defaultWeight": 0.065003,
+          "defaultWeight": 0.070181,
           "inverted": false
         },
         {
           "field": "Service-related incidents",
           "label": "Service-related incidents",
-          "defaultWeight": 0.068732,
+          "defaultWeight": 0.074207,
           "inverted": false
         },
         {
           "field": "Services as a tension driver",
           "label": "Services as a tension driver",
-          "defaultWeight": 0.063415,
+          "defaultWeight": 0.068466,
           "inverted": false
         },
         {
           "field": "Solid waste pressure (displacement)",
           "label": "Solid waste pressure (kg)",
-          "defaultWeight": 0.05421,
+          "defaultWeight": 0.058528,
           "inverted": false
         },
         {
           "field": "Water availability and accessibility",
           "label": "Water availability and accessibility",
-          "defaultWeight": 0.057907,
+          "defaultWeight": 0.062519,
           "inverted": false
         },
         {
           "field": "Worry about access to healthcare services",
           "label": "Worry about access to healthcare services",
-          "defaultWeight": 0.064218,
+          "defaultWeight": 0.069333,
           "inverted": false
         },
         {
           "field": "Worry about access to safe drinking water",
           "label": "Worry about access to safe drinking water",
-          "defaultWeight": 0.068133,
+          "defaultWeight": 0.07356,
           "inverted": false
         },
         {
-          "field": "incidents around civil defence",
-          "label": "incidents around civil defence",
+          "field": "Incidents around civil defence",
+          "label": "Incidents around civil defence",
           "defaultWeight": 0.0,
           "inverted": false
         },
         {
-          "field": "incidents around education",
-          "label": "incidents around education",
-          "defaultWeight": 0.054729,
+          "field": "Incidents around education",
+          "label": "Incidents around education",
+          "defaultWeight": 0.059088,
           "inverted": false
         },
         {
-          "field": "incidents around electricity",
-          "label": "incidents around electricity",
-          "defaultWeight": 0.067605,
+          "field": "Incidents around electricity",
+          "label": "Incidents around electricity",
+          "defaultWeight": 0.07299,
           "inverted": false
         },
         {
-          "field": "incidents around generator",
-          "label": "incidents around generator",
-          "defaultWeight": 0.059539,
+          "field": "Incidents around generator",
+          "label": "Incidents around generator",
+          "defaultWeight": 0.064281,
           "inverted": false
         },
         {
-          "field": "incidents around health",
-          "label": "incidents around health",
-          "defaultWeight": 0.063841,
+          "field": "Incidents around health",
+          "label": "Incidents around health",
+          "defaultWeight": 0.068926,
           "inverted": false
         },
         {
-          "field": "quality of education",
-          "label": "quality of education",
-          "defaultWeight": 0.040956,
+          "field": "Quality of education",
+          "label": "Quality of education",
+          "defaultWeight": 0.044218,
           "inverted": false
         },
         {
-          "field": "quality of healthcare services",
-          "label": "quality of healthcare services",
-          "defaultWeight": 0.060094,
-          "inverted": false
-        },
-        {
-          "field": "quality of waste removal",
-          "label": "quality of waste removal",
-          "defaultWeight": 0.073778,
+          "field": "Quality of healthcare services",
+          "label": "Quality of healthcare services",
+          "defaultWeight": 0.064881,
           "inverted": false
         }
       ]
@@ -245,73 +239,55 @@
         {
           "field": "Faith in elections",
           "label": "Lack of faith in elections",
-          "defaultWeight": 0.072088,
+          "defaultWeight": 0.105706,
           "inverted": false
         },
         {
           "field": "Faith in politics",
           "label": "Lack of faith in politics",
-          "defaultWeight": 0.079963,
-          "inverted": false
-        },
-        {
-          "field": "ISF effect on quality of life: worsened life somewhat + alot",
-          "label": "ISF effect on quality of life: worsened life somewhat + alot",
-          "defaultWeight": 0.125634,
-          "inverted": false
-        },
-        {
-          "field": "LAF effect on quality of life: worsened life somewhat + alot",
-          "label": "LAF effect on quality of life: worsened life somewhat + alot",
-          "defaultWeight": 0.115759,
-          "inverted": false
-        },
-        {
-          "field": "Municipal authorities effect on quality of life: worsened life somewhat + alot",
-          "label": "Municipal authorities effect on quality of life: worsened life somewhat + alot",
-          "defaultWeight": 0.076642,
+          "defaultWeight": 0.117254,
           "inverted": false
         },
         {
           "field": "Municipal council entrenchment",
           "label": "Municipal council entrenchment",
-          "defaultWeight": 0.057118,
+          "defaultWeight": 0.083755,
           "inverted": false
         },
         {
           "field": "Municipal elections turnout",
           "label": "Abstantion municipal elections turnout",
-          "defaultWeight": 0.067924,
+          "defaultWeight": 0.0996,
           "inverted": false
         },
         {
           "field": "State Citizen Incidents ",
           "label": "Number of state Citizen Incidents",
-          "defaultWeight": 0.047006,
+          "defaultWeight": 0.068927,
           "inverted": false
         },
         {
           "field": "Trust in LAF",
           "label": "Lack in trust in LAF",
-          "defaultWeight": 0.048372,
+          "defaultWeight": 0.07093,
           "inverted": false
         },
         {
           "field": "Trust in Parliament",
           "label": "Distrust in Parliament",
-          "defaultWeight": 0.102277,
+          "defaultWeight": 0.149974,
           "inverted": false
         },
         {
           "field": "Trust in security forces",
           "label": "Distrust in security forces",
-          "defaultWeight": 0.102189,
+          "defaultWeight": 0.149845,
           "inverted": false
         },
         {
           "field": "Trust in the court system",
           "label": "Distrust in the court system",
-          "defaultWeight": 0.105028,
+          "defaultWeight": 0.154009,
           "inverted": false
         }
       ]
@@ -892,6 +868,110 @@
         }
       ]
     },
+    "4": {
+      "layerId": "svAdmin4Layer",
+      "themeName": "Service & Infrastructure Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Perceptions on quality of services: Electricity",
+          "label": "Perceptions on quality of services: Electricity",
+          "defaultWeight": 0.069167,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Waste Removal",
+          "label": "Perceptions on quality of services: Waste Removal",
+          "defaultWeight": 0.079655,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Water",
+          "label": "Perceptions on quality of services: Water",
+          "defaultWeight": 0.070181,
+          "inverted": false
+        },
+        {
+          "field": "Service-related incidents",
+          "label": "Service-related incidents",
+          "defaultWeight": 0.074207,
+          "inverted": false
+        },
+        {
+          "field": "Services as a tension driver",
+          "label": "Services as a tension driver",
+          "defaultWeight": 0.068466,
+          "inverted": false
+        },
+        {
+          "field": "Solid waste pressure (displacement)",
+          "label": "Solid waste pressure (kg)",
+          "defaultWeight": 0.058528,
+          "inverted": false
+        },
+        {
+          "field": "Water availability and accessibility",
+          "label": "Water availability and accessibility",
+          "defaultWeight": 0.062519,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to healthcare services",
+          "label": "Worry about access to healthcare services",
+          "defaultWeight": 0.069333,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to safe drinking water",
+          "label": "Worry about access to safe drinking water",
+          "defaultWeight": 0.07356,
+          "inverted": false
+        },
+        {
+          "field": "Incidents around civil defence",
+          "label": "Incidents around civil defence",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "Incidents around education",
+          "label": "Incidents around education",
+          "defaultWeight": 0.059088,
+          "inverted": false
+        },
+        {
+          "field": "Incidents around electricity",
+          "label": "Incidents around electricity",
+          "defaultWeight": 0.07299,
+          "inverted": false
+        },
+        {
+          "field": "Incidents around generator",
+          "label": "Incidents around generator",
+          "defaultWeight": 0.064281,
+          "inverted": false
+        },
+        {
+          "field": "Incidents around health",
+          "label": "Incidents around health",
+          "defaultWeight": 0.068926,
+          "inverted": false
+        },
+        {
+          "field": "Quality of education",
+          "label": "Quality of education",
+          "defaultWeight": 0.044218,
+          "inverted": false
+        },
+        {
+          "field": "Quality of healthcare services",
+          "label": "Quality of healthcare services",
+          "defaultWeight": 0.064881,
+          "inverted": false
+        }
+      ]
+    },
     "6": {
       "layerId": "svClimateLayer",
       "themeName": "Climate Risk",
@@ -944,6 +1024,118 @@
           "field": "Annual Dry Spell Length",
           "label": "Annual Dry Spell Length",
           "defaultWeight": 0.107868,
+          "inverted": false
+        }
+      ]
+    },
+    "7": {
+      "layerId": "svPoliticalLayer",
+      "themeName": "Political Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Faith in elections",
+          "label": "Lack of faith in elections",
+          "defaultWeight": 0.074562,
+          "inverted": false
+        },
+        {
+          "field": "Faith in politics",
+          "label": "Lack of faith in politics",
+          "defaultWeight": 0.126381,
+          "inverted": false
+        },
+        {
+          "field": "Municipal council entrenchment",
+          "label": "Municipal council entrenchment",
+          "defaultWeight": 0.066079,
+          "inverted": false
+        },
+        {
+          "field": "Municipal elections turnout",
+          "label": "Abstantion municipal elections turnout",
+          "defaultWeight": 0.130306,
+          "inverted": false
+        },
+        {
+          "field": "State Citizen Incidents ",
+          "label": "Number of state Citizen Incidents",
+          "defaultWeight": 0.086262,
+          "inverted": false
+        },
+        {
+          "field": "Trust in LAF",
+          "label": "Lack in trust in LAF",
+          "defaultWeight": 0.106364,
+          "inverted": false
+        },
+        {
+          "field": "Trust in Parliament",
+          "label": "Distrust in Parliament",
+          "defaultWeight": 0.126199,
+          "inverted": false
+        },
+        {
+          "field": "Trust in security forces",
+          "label": "Distrust in security forces",
+          "defaultWeight": 0.145672,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system",
+          "defaultWeight": 0.138175,
+          "inverted": false
+        }
+      ]
+    },
+    "8": {
+      "layerId": "svGenderLayer",
+      "themeName": "Gender Based Vulnerabilities",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of movement or travel (female)",
+          "label": "Fear of movement or travel (female)",
+          "defaultWeight": 0.178768,
+          "inverted": false
+        },
+        {
+          "field": "Female unemployment rate",
+          "label": "Unemployment rate (female)",
+          "defaultWeight": 0.098971,
+          "inverted": false
+        },
+        {
+          "field": "Reported incidents of gender-based violence",
+          "label": "Reported incidents of gender-based violence",
+          "defaultWeight": 0.172698,
+          "inverted": false
+        },
+        {
+          "field": "Reports of harassment or violence",
+          "label": "Reports of harassment or violence",
+          "defaultWeight": 0.172077,
+          "inverted": false
+        },
+        {
+          "field": "Safety at night (female)",
+          "label": "lack of safety at night (female)",
+          "defaultWeight": 0.189649,
+          "inverted": false
+        },
+        {
+          "field": "Service access difficulty (female)",
+          "label": "Service access difficulty (female)",
+          "defaultWeight": 0.09218,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system (female)",
+          "defaultWeight": 0.095657,
           "inverted": false
         }
       ]

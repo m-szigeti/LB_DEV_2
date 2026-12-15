@@ -15,7 +15,7 @@ const LAYER_TO_THEME = {
 };
 
 /** Enabled resolutions for composite weight sandbox. */
-export const COMPOSITE_WEIGHT_ENABLED_RESOLUTIONS = new Set(['district', 'governorate']);
+export const COMPOSITE_WEIGHT_ENABLED_RESOLUTIONS = new Set(['district', 'governorate', 'cadastre']);
 
 /**
  * Themes with full weight-sandbox support (sliders, create, before/after, export, delete).

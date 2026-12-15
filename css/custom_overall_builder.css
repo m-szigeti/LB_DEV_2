@@ -199,7 +199,7 @@
 }
 
 .custom-overall-theme.is-theme-off .custom-overall-indicators {
-    opacity: 0.45;
+    display: none;
 }
 
 .custom-overall-indicators {
