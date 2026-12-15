@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Information - Lebanon Vulnerability Tool</title>
+    
+    <!-- CSS styles -->
+    <script>
+        try {
+            if (localStorage.getItem('lb-theme') === 'dark') {
+                document.documentElement.classList.add('theme-dark');
+            }
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/theme_dark.css">
+    
+    <meta name="description" content="Methodology, composite scoring, and guidance for the Lebanon vulnerability mapping tool">
+    
+    <!-- Additional styles for content pages -->
+    <style>
+        html, body {
+            height: auto !important;
+            overflow: auto !important;
+            overflow-x: hidden !important;
+        }
+
+        .content-container {
+            min-height: 100vh;
+            overflow: visible;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer {
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h2 {
+            color: #343a40;
+            border-bottom: 2px solid #6c757d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .content-section h3 {
+            color: #343a40;
+            margin-top: 28px;
+        }
+        
+        .data-source {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .data-source h3 {
+            color: #343a40;
+            margin-top: 0;
+        }
+
+        .callout {
+            background: #efefeb;
+            border-left: 4px solid #a5a394;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+            padding: 12px 14px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 25px;
+        }
+        
+        .faq-item h3 {
+            color: #343a40;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .two-column {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                flex-direction: column;
+            }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        thead {
+            background-color: #343a40;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .method-steps {
+            counter-reset: method-step;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .method-steps > li {
+            position: relative;
+            padding: 14px 14px 14px 52px;
+            margin-bottom: 10px;
+            background: #f7f7f7;
+            border: 1px solid #d8d8d8;
+            border-radius: 8px;
+        }
+
+        .method-steps > li::before {
+            counter-increment: method-step;
+            content: counter(method-step);
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #dce9fa;
+            color: #3f79c5;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 24px;
+            text-align: center;
+        }
+
+        .pillar-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .pillar-card {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .pillar-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #212529;
+        }
+
+        .pillar-card span {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar - Same as main page -->
+    <nav id="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-cluster-left">
+                <div class="navbar-logo navbar-logo-left">
+                    <img src="../assets/logo.1b5fa4604ab571b03ad2_white.png" alt="Tensions Monitoring System Lebanon" class="logo-image navbar-brand-logo">
+                </div>
+            </div>
+            <div class="navbar-center">
+                <h2 class="tool-title">Development tool Lebanon</h2>
+                <ul class="navbar-menu">
+                    <li><a href="../index.html" class="larger-nav-link">Map</a></li>
+                    <li><a href="about.html" class="larger-nav-link">About Us</a></li>
+                    <li><a href="more.html" class="larger-nav-link nav-link-current" aria-current="page">More Information</a></li>
+                </ul>
+            </div>
+            <div class="navbar-cluster-right">
+                <button type="button" class="theme-mode-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+                    <span class="theme-mode-label">Dark</span>
+                </button>
+                <div class="navbar-logo navbar-logo-right">
+                    <img src="../assets/undp_logo.png" alt="UNDP Logo" class="logo-image">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content container -->
+    <div class="content-container">
+        <div class="content-section">
+            <h1>More Information</h1>
+            <p>
+                This page describes the Lebanon vulnerability mapping tool: what it shows, how to use the main features,
+                and how composite theme scores and the Overall Vulnerability Index are calculated.
+            </p>
+            <div class="callout">
+                The tool provides a <strong>structural vulnerability baseline</strong> for exploration and reporting.
+                It is <strong>not</strong> a real-time early-warning system. Interpret results alongside local knowledge
+                and other data sources. Scores are comparable <strong>within the selected administrative resolution only</strong>
+                (cadastre, district, or governorate).
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>What the Tool Shows</h2>
+            <p>
+                The map displays composite vulnerability and tension indexes across Lebanon, plus contextual layers
+                that are not part of the composite calculation. Composite scores use a <strong>0–1 scale</strong>.
+                In the published Overall Vulnerability Index, <strong>higher scores indicate lower vulnerability /
+                greater resilience</strong>, and <strong>lower scores indicate higher vulnerability</strong>.
+            </p>
+            <div class="two-column">
+                <div class="column">
+                    <h3>Sidebar sections</h3>
+                    <ol>
+                        <li><strong>Composite Indexes</strong> — Overall Vulnerability Index and theme pillars (with optional sub-indicators).</li>
+                        <li><strong>Stressors</strong> — Contextual layers such as road access, collective shelters, TTF hotspots, and population.</li>
+                        <li><strong>UNDP Intervention Mapping</strong> — Project locations clustered by type of activity.</li>
+                    </ol>
+                </div>
+                <div class="column">
+                    <h3>Administrative resolution</h3>
+                    <p>
+                        Use <strong>Cadastre</strong>, <strong>District</strong>, or <strong>Governorate</strong> to change
+                        the map unit. Changing resolution reloads the matching GeoJSON layers. At cadastre, Service &amp; Infrastructure Vulnerability, Political Vulnerability, and Gender Based Vulnerabilities are machine-learning predictions, not ground-truth scores.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>How to Use the Tool</h2>
+            <div class="two-column">
+                <div class="column">
+                    <h3>Basic workflow</h3>
+                    <ol>
+                        <li><strong>Pick a resolution</strong> in the left panel (Cadastre / District / Governorate).</li>
+                        <li><strong>Turn on a theme</strong> under Composite Indexes (Overall and/or one or more pillars).</li>
+                        <li><strong>Click a polygon</strong> to open a popup with the unit’s score, population context, and theme bars.</li>
+                        <li><strong>Explore sub-indicators</strong> with the chips under each pillar to map a single input instead of the composite.</li>
+                        <li><strong>Add context</strong> from Stressors or UNDP Intervention Mapping as needed.</li>
+                    </ol>
+                </div>
+                <div class="column">
+                    <h3>Analysis and display features</h3>
+                    <ul>
+                        <li><strong>Active Layers</strong> — Indicator definitions and layer details for what is currently on.</li>
+                        <li><strong>Analysis (AOI)</strong> — Select map units, review the spider chart and unit rankings, export data, and design a custom index for the selected area.</li>
+                        <li><strong>Color</strong> (per composite layer) — Show that layer alone as a plain choropleth. Choosing another layer returns to that layer’s default style.</li>
+                        <li><strong>Show Labels</strong> — Place name labels on the map. At cadastre, only polygons large enough for the name are labeled.</li>
+                        <li><strong>Advanced Options</strong> — Basemap, global color-only mode, and class-limit method (equal count, equal interval, natural breaks).</li>
+                        <li><strong>Build custom index</strong> — Choose themes and sub-indicators; the tool recalculates a custom overall using the official scoring recipe. Export a Before/After comparison PNG when available.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Composite Indexes</h2>
+            <p>
+                Theme layers summarise groups of indicators into a single score per administrative unit.
+                The Overall Vulnerability Index is a second-stage composite built from theme-level inputs.
+            </p>
+
+            <div class="pillar-list">
+                <div class="pillar-card">
+                    <strong>Tensions and Conflict Risk</strong>
+                    <span>Social unrest, violence, and conflict-related tensions.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Displacement Pressure</strong>
+                    <span>Impact of population movements and strain on host communities.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Socioeconomic Vulnerability</strong>
+                    <span>Poverty, deprivation, and livelihood hardship.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Service &amp; Infrastructure Vulnerability</strong>
+                    <span>Availability and quality of essential services and infrastructure.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Climate Risk</strong>
+                    <span>Environmental hazards and climate-related pressures.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Political Vulnerability</strong>
+                    <span>Governance gaps, institutional fragility, political marginalization, and demographic shock pressures.</span>
+                </div>
+                <div class="pillar-card">
+                    <strong>Gender-Based Vulnerability</strong>
+                    <span>Gender disparities in access, safety, and participation.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>How Composite Scores Are Calculated</h2>
+            <p>
+                Theme composites and the Overall Vulnerability Index follow the same statistical recipe
+                (implemented in the data pipeline and mirrored in the tool for custom / experimental recomputation).
+            </p>
+
+            <h3>Official scoring recipe</h3>
+            <ol class="method-steps">
+                <li>
+                    <strong>Numeric coercion</strong><br>
+                    Indicator values are converted to numbers (including binary-aware handling of yes/no style fields).
+                </li>
+                <li>
+                    <strong>Median imputation</strong><br>
+                    Missing values in each indicator are filled with that indicator’s median across units at the current resolution.
+                </li>
+                <li>
+                    <strong>Min–max normalisation</strong><br>
+                    Each indicator is scaled to 0–1 using the observed minimum and maximum among units at that resolution.
+                    Selected indicators that run in the opposite direction (for example night-time lights) are inverted so that
+                    higher normalised values align with the intended vulnerability direction for scoring.
+                </li>
+                <li>
+                    <strong>Kendall τ weights</strong><br>
+                    A Kendall τ correlation matrix is computed between the normalised indicators.
+                    Each indicator’s weight is proportional to its <em>mean absolute</em> Kendall τ with all other indicators.
+                    Weights are rescaled to sum to 1. If correlations are undefined or all near zero, equal weights are used.
+                </li>
+                <li>
+                    <strong>Weighted sum</strong><br>
+                    The composite score for each unit is the weighted sum of its normalised indicator values
+                    (typically stored as <code>composite_score</code> for themes, or <code>overall_vulnerability_score</code> for Overall).
+                </li>
+            </ol>
+
+            <h3>Theme composites vs Overall</h3>
+            <div class="two-column">
+                <div class="column data-source">
+                    <h3>Theme / pillar scores</h3>
+                    <p>
+                        Most themes apply the recipe above to that theme’s <strong>sub-indicators</strong>.
+                        Displacement Pressure often enters the Overall stage as a
+                        <strong>single official metric</strong> (Displacement Ratio),
+                        rather than a Kendall sub-composite of every listed input—unless a custom build recomputes from selected sub-indicators.
+                    </p>
+                </div>
+                <div class="column data-source">
+                    <h3>Overall Vulnerability Index</h3>
+                    <p>
+                        Overall is a <strong>second-stage composite</strong>: theme-level scores are joined for each unit,
+                        then the same Kendall recipe is applied to those pillar inputs.
+                        A weak pillar therefore reduces the overall score. The map shows precomputed Overall scores from the published GeoJSON by default.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Important interpretation notes</h3>
+            <ul>
+                <li><strong>Resolution matters.</strong> Min–max bounds and Kendall weights are computed within the units of the selected resolution. Do not compare a cadastre score directly to a district score.</li>
+                <li><strong>Map colours ≠ raw score formula.</strong> Class Limits (equal count, equal interval, natural breaks) only change how scores are binned for the choropleth legend; they do not recalculate the underlying composite.</li>
+                <li><strong>Custom Overall / AOI custom index.</strong> These tools re-run the official recipe on the themes (and optional sub-indicators) you select. In AOI mode, normalisation and Kendall weights are computed over the selected units only; units outside the AOI are muted on the map.</li>
+                <li><strong>Weight sandbox.</strong> Experimental per-theme sliders keep the same normalisation path but replace Kendall weights with user-chosen weights.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Inputs</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Theme composite</td>
+                        <td>Theme sub-indicators (or a designated single metric for some themes)</td>
+                        <td>Theme score (e.g. <code>composite_score</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Overall index</td>
+                        <td>Theme-level scores / official theme metrics</td>
+                        <td><code>overall_vulnerability_score</code></td>
+                    </tr>
+                    <tr>
+                        <td>Custom / AOI index</td>
+                        <td>User-selected themes and sub-indicators</td>
+                        <td>Experimental custom score field on a sibling map layer</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>Context Layers (Not Part of the Composite)</h2>
+            <div class="data-source">
+                <h3>Stressors</h3>
+                <p>
+                    Road Access Status, Collective Shelter Status, TTF Hotspots, and Population provide operational and demographic context.
+                    They can be viewed together with composite layers but are not inputs to the Overall Vulnerability Index formula.
+                </p>
+            </div>
+            <div class="data-source">
+                <h3>UNDP Intervention Mapping</h3>
+                <p>
+                    This layer maps ongoing UNDP activities across Lebanon by location and type of intervention.
+                    Projects are grouped into clusters based on geographic proximity, with each cluster showing the number and breakdown of nearby activities.
+                    Click a cluster and zoom in to explore individual project locations and details.
+                    This layer is considered a “Live Layer”, which will be updated as soon as UNDP Projects and Programmes provide updates on activities.
+                    It supports situational awareness and does not enter composite scoring.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>Why do scores change when I switch Cadastre / District / Governorate?</h3>
+                <p>
+                    Each resolution uses its own geometry and score table. Normalisation and (for recomputed indexes) Kendall weights are defined among units at that level, so values are not interchangeable across resolutions.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Does Class Limits change the composite calculation?</h3>
+                <p>
+                    No. Class Limits only change how continuous scores are grouped into legend colours on the map.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What does AOI Analysis measure?</h3>
+                <p>
+                    Area-of-interest summaries aggregate scores already present on the active layers for the selected units
+                    (means, class shares, theme contribution, extremes). That is different from designing a custom index,
+                    which recalculates a new composite over the selection.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I treat the custom or sandbox map as official?</h3>
+                <p>
+                    No. Custom Overall, AOI custom index, and the weight sandbox are exploratory. The published Overall and theme GeoJSON remain the reference layers unless your team formally adopts a new build.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How should I communicate results?</h3>
+                <p>
+                    Prefer relative language within one resolution (“higher / lower than neighbouring districts”), state the date and layer used,
+                    and avoid implying real-time risk or precision beyond what the indicators support.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Contact</h2>
+            <p>
+                For questions about methodology, data updates, or tool use, contact the project team through your UNDP / SDG AI Lab channel.
+                Feedback on documentation gaps is welcome.
+            </p>
+        </div>
+    </div>
+    
+    <footer style="background-color: #343a40; color: white; text-align: center; padding: 20px; margin-top: 40px;">
+        <p>© 2026 Lebanon Vulnerability Mapping Tool | All Rights Reserved</p>
+    </footer>
+    <script type="module" src="../js/theme_mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,1003 @@
+{
+  "district": {
+    "2": {
+      "layerId": "svAdmin3Layer",
+      "themeName": "Tensions and Conflict Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of traveling within Lebanon safely",
+          "label": "Fear of traveling within Lebanon safely",
+          "defaultWeight": 0.067121,
+          "inverted": false
+        },
+        {
+          "field": "Feeling lack of safety during the night",
+          "label": "Feeling lack of safety during the night",
+          "defaultWeight": 0.164305,
+          "inverted": false
+        },
+        {
+          "field": "Inter-sectarian and inter-communal conflict incidents",
+          "label": "Inter-sectarian and inter-communal conflict incidents",
+          "defaultWeight": 0.177783,
+          "inverted": false
+        },
+        {
+          "field": "Number of crime incidents",
+          "label": "Number of crime incidents",
+          "defaultWeight": 0.193884,
+          "inverted": false
+        },
+        {
+          "field": "Number of fatalities in tension incidents",
+          "label": "Number of fatalities in tension incidents",
+          "defaultWeight": 0.230706,
+          "inverted": false
+        },
+        {
+          "field": "Number of violent incidents",
+          "label": "Number of violent incidents",
+          "defaultWeight": 0.166199,
+          "inverted": false
+        }
+      ]
+    },
+    "3": {
+      "layerId": "svAdmin2Layer",
+      "themeName": "Socioeconomic Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Absolute Vulnerability",
+          "label": "Poverty Level",
+          "defaultWeight": 0.352,
+          "inverted": false
+        },
+        {
+          "field": "Household Deprivation Score",
+          "label": "Household Deprivation Score",
+          "defaultWeight": 0.413333,
+          "inverted": false
+        },
+        {
+          "field": "Nighttime light radiance",
+          "label": "Nighttime light radiance",
+          "defaultWeight": 0.234667,
+          "inverted": true
+        }
+      ]
+    },
+    "4": {
+      "layerId": "svAdmin4Layer",
+      "themeName": "Service & Infrastructure Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Perceptions on quality of services: Electricity",
+          "label": "Perceptions on quality of services: Electricity",
+          "defaultWeight": 0.064064,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Waste Removal",
+          "label": "Perceptions on quality of services: Waste Removal",
+          "defaultWeight": 0.073778,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Water",
+          "label": "Perceptions on quality of services: Water",
+          "defaultWeight": 0.065003,
+          "inverted": false
+        },
+        {
+          "field": "Service-related incidents",
+          "label": "Service-related incidents",
+          "defaultWeight": 0.068732,
+          "inverted": false
+        },
+        {
+          "field": "Services as a tension driver",
+          "label": "Services as a tension driver",
+          "defaultWeight": 0.063415,
+          "inverted": false
+        },
+        {
+          "field": "Solid waste pressure (displacement)",
+          "label": "Solid waste pressure (kg)",
+          "defaultWeight": 0.05421,
+          "inverted": false
+        },
+        {
+          "field": "Water availability and accessibility",
+          "label": "Water availability and accessibility",
+          "defaultWeight": 0.057907,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to healthcare services",
+          "label": "Worry about access to healthcare services",
+          "defaultWeight": 0.064218,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to safe drinking water",
+          "label": "Worry about access to safe drinking water",
+          "defaultWeight": 0.068133,
+          "inverted": false
+        },
+        {
+          "field": "incidents around civil defence",
+          "label": "incidents around civil defence",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "incidents around education",
+          "label": "incidents around education",
+          "defaultWeight": 0.054729,
+          "inverted": false
+        },
+        {
+          "field": "incidents around electricity",
+          "label": "incidents around electricity",
+          "defaultWeight": 0.067605,
+          "inverted": false
+        },
+        {
+          "field": "incidents around generator",
+          "label": "incidents around generator",
+          "defaultWeight": 0.059539,
+          "inverted": false
+        },
+        {
+          "field": "incidents around health",
+          "label": "incidents around health",
+          "defaultWeight": 0.063841,
+          "inverted": false
+        },
+        {
+          "field": "quality of education",
+          "label": "quality of education",
+          "defaultWeight": 0.040956,
+          "inverted": false
+        },
+        {
+          "field": "quality of healthcare services",
+          "label": "quality of healthcare services",
+          "defaultWeight": 0.060094,
+          "inverted": false
+        },
+        {
+          "field": "quality of waste removal",
+          "label": "quality of waste removal",
+          "defaultWeight": 0.073778,
+          "inverted": false
+        }
+      ]
+    },
+    "6": {
+      "layerId": "svClimateLayer",
+      "themeName": "Climate Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Consecutive Dry Days",
+          "label": "Consecutive Dry Days",
+          "defaultWeight": 0.13719,
+          "inverted": false
+        },
+        {
+          "field": "Consecutive Wet Days",
+          "label": "Consecutive Wet Days",
+          "defaultWeight": 0.14165,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 10 mm rainfall",
+          "label": "Days with at least 10 mm rainfall",
+          "defaultWeight": 0.123458,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 20 mm rainfall",
+          "label": "Days with at least 20 mm rainfall",
+          "defaultWeight": 0.110455,
+          "inverted": false
+        },
+        {
+          "field": "Very Hot Days (Tmax > 35°C)",
+          "label": "Very Hot Days (Tmax > 35°C)",
+          "defaultWeight": 0.108573,
+          "inverted": false
+        },
+        {
+          "field": "Hot days (Tmax > 30°C)",
+          "label": "Hot days (Tmax > 30°C)",
+          "defaultWeight": 0.14205,
+          "inverted": false
+        },
+        {
+          "field": "Forest fire risk",
+          "label": "Forest fire risk",
+          "defaultWeight": 0.092344,
+          "inverted": false
+        },
+        {
+          "field": "Annual Dry Spell Length",
+          "label": "Annual Dry Spell Length",
+          "defaultWeight": 0.14428,
+          "inverted": false
+        }
+      ]
+    },
+    "7": {
+      "layerId": "svPoliticalLayer",
+      "themeName": "Political Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Faith in elections",
+          "label": "Lack of faith in elections",
+          "defaultWeight": 0.072088,
+          "inverted": false
+        },
+        {
+          "field": "Faith in politics",
+          "label": "Lack of faith in politics",
+          "defaultWeight": 0.079963,
+          "inverted": false
+        },
+        {
+          "field": "ISF effect on quality of life: worsened life somewhat + alot",
+          "label": "ISF effect on quality of life: worsened life somewhat + alot",
+          "defaultWeight": 0.125634,
+          "inverted": false
+        },
+        {
+          "field": "LAF effect on quality of life: worsened life somewhat + alot",
+          "label": "LAF effect on quality of life: worsened life somewhat + alot",
+          "defaultWeight": 0.115759,
+          "inverted": false
+        },
+        {
+          "field": "Municipal authorities effect on quality of life: worsened life somewhat + alot",
+          "label": "Municipal authorities effect on quality of life: worsened life somewhat + alot",
+          "defaultWeight": 0.076642,
+          "inverted": false
+        },
+        {
+          "field": "Municipal council entrenchment",
+          "label": "Municipal council entrenchment",
+          "defaultWeight": 0.057118,
+          "inverted": false
+        },
+        {
+          "field": "Municipal elections turnout",
+          "label": "Abstantion municipal elections turnout",
+          "defaultWeight": 0.067924,
+          "inverted": false
+        },
+        {
+          "field": "State Citizen Incidents ",
+          "label": "Number of state Citizen Incidents",
+          "defaultWeight": 0.047006,
+          "inverted": false
+        },
+        {
+          "field": "Trust in LAF",
+          "label": "Lack in trust in LAF",
+          "defaultWeight": 0.048372,
+          "inverted": false
+        },
+        {
+          "field": "Trust in Parliament",
+          "label": "Distrust in Parliament",
+          "defaultWeight": 0.102277,
+          "inverted": false
+        },
+        {
+          "field": "Trust in security forces",
+          "label": "Distrust in security forces",
+          "defaultWeight": 0.102189,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system",
+          "defaultWeight": 0.105028,
+          "inverted": false
+        }
+      ]
+    },
+    "8": {
+      "layerId": "svGenderLayer",
+      "themeName": "Gender Based Vulnerabilities",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of movement or travel (female)",
+          "label": "Fear of movement or travel (female)",
+          "defaultWeight": 0.178768,
+          "inverted": false
+        },
+        {
+          "field": "Female unemployment rate",
+          "label": "Unemployment rate (female)",
+          "defaultWeight": 0.098971,
+          "inverted": false
+        },
+        {
+          "field": "Reported incidents of gender-based violence",
+          "label": "Reported incidents of gender-based violence",
+          "defaultWeight": 0.172698,
+          "inverted": false
+        },
+        {
+          "field": "Reports of harassment or violence",
+          "label": "Reports of harassment or violence",
+          "defaultWeight": 0.172077,
+          "inverted": false
+        },
+        {
+          "field": "Safety at night (female)",
+          "label": "lack of safety at night (female)",
+          "defaultWeight": 0.189649,
+          "inverted": false
+        },
+        {
+          "field": "Service access difficulty (female)",
+          "label": "Service access difficulty (female)",
+          "defaultWeight": 0.09218,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system (female)",
+          "defaultWeight": 0.095657,
+          "inverted": false
+        }
+      ]
+    },
+    "overall": {
+      "layerId": "svOverallTensionLayer",
+      "themeName": "Overall Vulnerability Index",
+      "compositeField": "overall_vulnerability_score",
+      "mode": "overall-pillars",
+      "joinKeys": [
+        "adm2_name",
+        "ADM2_NAME",
+        "ADM2_Name"
+      ],
+      "indicators": [
+        {
+          "field": "_pillar_T1",
+          "label": "Displacement Pressure",
+          "defaultWeight": 0.182834,
+          "inverted": false,
+          "sourceLayerId": "svAdmin1Layer",
+          "sourceField": "Displacement Ratio",
+          "themeNumber": 1
+        },
+        {
+          "field": "_pillar_T2",
+          "label": "Tensions and Conflict Risk",
+          "defaultWeight": 0.130906,
+          "inverted": false,
+          "sourceLayerId": "svAdmin3Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 2
+        },
+        {
+          "field": "_pillar_T3",
+          "label": "Socioeconomic Vulnerability",
+          "defaultWeight": 0.138118,
+          "inverted": false,
+          "sourceLayerId": "svAdmin2Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 3
+        },
+        {
+          "field": "_pillar_T4",
+          "label": "Service & Infrastructure Vulnerability",
+          "defaultWeight": 0.218175,
+          "inverted": false,
+          "sourceLayerId": "svAdmin4Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 4
+        },
+        {
+          "field": "_pillar_T6",
+          "label": "Climate Risk",
+          "defaultWeight": 0.073927,
+          "inverted": false,
+          "sourceLayerId": "svClimateLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 6
+        },
+        {
+          "field": "_pillar_T7",
+          "label": "Political Vulnerability",
+          "defaultWeight": 0.125136,
+          "inverted": false,
+          "sourceLayerId": "svPoliticalLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 7
+        },
+        {
+          "field": "_pillar_T8",
+          "label": "Gender Based Vulnerabilities",
+          "defaultWeight": 0.130904,
+          "inverted": false,
+          "sourceLayerId": "svGenderLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 8
+        }
+      ]
+    }
+  },
+  "governorate": {
+    "2": {
+      "layerId": "svAdmin3Layer",
+      "themeName": "Tensions and Conflict Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of traveling within Lebanon safely",
+          "label": "Fear of traveling within Lebanon safely",
+          "defaultWeight": 0.138322,
+          "inverted": false
+        },
+        {
+          "field": "Feeling lack of safety during the night",
+          "label": "Feeling lack of safety during the night",
+          "defaultWeight": 0.239492,
+          "inverted": false
+        },
+        {
+          "field": "Inter-sectarian and inter-communal conflict incidents",
+          "label": "Inter-sectarian and inter-communal conflict incidents",
+          "defaultWeight": 0.101133,
+          "inverted": false
+        },
+        {
+          "field": "Number of crime incidents",
+          "label": "Number of crime incidents",
+          "defaultWeight": 0.145662,
+          "inverted": false
+        },
+        {
+          "field": "Number of fatalities in tension incidents",
+          "label": "Number of fatalities in tension incidents",
+          "defaultWeight": 0.137353,
+          "inverted": false
+        },
+        {
+          "field": "Number of violent incidents",
+          "label": "Number of violent incidents",
+          "defaultWeight": 0.238038,
+          "inverted": false
+        }
+      ]
+    },
+    "3": {
+      "layerId": "svAdmin2Layer",
+      "themeName": "Socioeconomic Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Absolute Vulnerability",
+          "label": "Poverty Level",
+          "defaultWeight": 0.446423,
+          "inverted": false
+        },
+        {
+          "field": "Household Deprivation Score",
+          "label": "Household Deprivation Score",
+          "defaultWeight": 0.053577,
+          "inverted": false
+        },
+        {
+          "field": "Nighttime light radiance",
+          "label": "Nighttime light radiance",
+          "defaultWeight": 0.5,
+          "inverted": true
+        }
+      ]
+    },
+    "4": {
+      "layerId": "svAdmin4Layer",
+      "themeName": "Service & Infrastructure Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Perceptions on quality of services: Electricity",
+          "label": "Perceptions on quality of services: Electricity",
+          "defaultWeight": 0.123077,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Waste Removal",
+          "label": "Perceptions on quality of services: Waste Removal",
+          "defaultWeight": 0.088462,
+          "inverted": false
+        },
+        {
+          "field": "Perceptions on quality of services: Water",
+          "label": "Perceptions on quality of services: Water",
+          "defaultWeight": 0.134615,
+          "inverted": false
+        },
+        {
+          "field": "Service-related incidents",
+          "label": "Service-related incidents",
+          "defaultWeight": 0.080769,
+          "inverted": false
+        },
+        {
+          "field": "Services as a tension driver",
+          "label": "Services as a tension driver",
+          "defaultWeight": 0.126923,
+          "inverted": false
+        },
+        {
+          "field": "Solid waste pressure (displacement)",
+          "label": "Solid waste pressure (kg)",
+          "defaultWeight": 0.130769,
+          "inverted": false
+        },
+        {
+          "field": "Water availability and accessibility",
+          "label": "Water availability and accessibility",
+          "defaultWeight": 0.103846,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to healthcare services",
+          "label": "Worry about access to healthcare services",
+          "defaultWeight": 0.084615,
+          "inverted": false
+        },
+        {
+          "field": "Worry about access to safe drinking water",
+          "label": "Worry about access to safe drinking water",
+          "defaultWeight": 0.126923,
+          "inverted": false
+        }
+      ]
+    },
+    "6": {
+      "layerId": "svClimateLayer",
+      "themeName": "Climate Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Consecutive Dry Days",
+          "label": "Consecutive Dry Days",
+          "defaultWeight": 0.13719,
+          "inverted": false
+        },
+        {
+          "field": "Consecutive Wet Days",
+          "label": "Consecutive Wet Days",
+          "defaultWeight": 0.14165,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 10 mm rainfall",
+          "label": "Days with at least 10 mm rainfall",
+          "defaultWeight": 0.123458,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 20 mm rainfall",
+          "label": "Days with at least 20 mm rainfall",
+          "defaultWeight": 0.110455,
+          "inverted": false
+        },
+        {
+          "field": "Very Hot Days (Tmax > 35°C)",
+          "label": "Very Hot Days (Tmax > 35°C)",
+          "defaultWeight": 0.108573,
+          "inverted": false
+        },
+        {
+          "field": "Hot days (Tmax > 30°C)",
+          "label": "Hot days (Tmax > 30°C)",
+          "defaultWeight": 0.14205,
+          "inverted": false
+        },
+        {
+          "field": "Forest fire risk",
+          "label": "Forest fire risk",
+          "defaultWeight": 0.092344,
+          "inverted": false
+        },
+        {
+          "field": "Annual Dry Spell Length",
+          "label": "Annual Dry Spell Length",
+          "defaultWeight": 0.14428,
+          "inverted": false
+        }
+      ]
+    },
+    "7": {
+      "layerId": "svPoliticalLayer",
+      "themeName": "Political Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Faith in elections",
+          "label": "Lack of faith in elections",
+          "defaultWeight": 0.074562,
+          "inverted": false
+        },
+        {
+          "field": "Faith in politics",
+          "label": "Lack of faith in politics",
+          "defaultWeight": 0.126381,
+          "inverted": false
+        },
+        {
+          "field": "Municipal council entrenchment",
+          "label": "Municipal council entrenchment",
+          "defaultWeight": 0.066079,
+          "inverted": false
+        },
+        {
+          "field": "Municipal elections turnout",
+          "label": "Abstantion municipal elections turnout",
+          "defaultWeight": 0.130306,
+          "inverted": false
+        },
+        {
+          "field": "State Citizen Incidents ",
+          "label": "Number of state Citizen Incidents",
+          "defaultWeight": 0.086262,
+          "inverted": false
+        },
+        {
+          "field": "Trust in LAF",
+          "label": "Lack in trust in LAF",
+          "defaultWeight": 0.106364,
+          "inverted": false
+        },
+        {
+          "field": "Trust in Parliament",
+          "label": "Distrust in Parliament",
+          "defaultWeight": 0.126199,
+          "inverted": false
+        },
+        {
+          "field": "Trust in security forces",
+          "label": "Distrust in security forces",
+          "defaultWeight": 0.145672,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system",
+          "defaultWeight": 0.138175,
+          "inverted": false
+        }
+      ]
+    },
+    "8": {
+      "layerId": "svGenderLayer",
+      "themeName": "Gender Based Vulnerabilities",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of movement or travel (female)",
+          "label": "Fear of movement or travel (female)",
+          "defaultWeight": 0.181744,
+          "inverted": false
+        },
+        {
+          "field": "Female unemployment rate",
+          "label": "Unemployment rate (female)",
+          "defaultWeight": 0.105853,
+          "inverted": false
+        },
+        {
+          "field": "Reported incidents of gender-based violence",
+          "label": "Reported incidents of gender-based violence",
+          "defaultWeight": 0.167171,
+          "inverted": false
+        },
+        {
+          "field": "Reports of harassment or violence",
+          "label": "Reports of harassment or violence",
+          "defaultWeight": 0.155105,
+          "inverted": false
+        },
+        {
+          "field": "Safety at night (female)",
+          "label": "lack of safety at night (female)",
+          "defaultWeight": 0.107168,
+          "inverted": false
+        },
+        {
+          "field": "Service access difficulty (female)",
+          "label": "Service access difficulty (female)",
+          "defaultWeight": 0.094033,
+          "inverted": false
+        },
+        {
+          "field": "Trust in the court system",
+          "label": "Distrust in the court system (female)",
+          "defaultWeight": 0.188925,
+          "inverted": false
+        }
+      ]
+    },
+    "overall": {
+      "layerId": "svOverallTensionLayer",
+      "themeName": "Overall Vulnerability Index",
+      "compositeField": "overall_vulnerability_score",
+      "mode": "overall-pillars",
+      "joinKeys": [
+        "adm1_name",
+        "ADM1_NAME",
+        "ADM1_Name"
+      ],
+      "indicators": [
+        {
+          "field": "_pillar_T1",
+          "label": "Displacement Pressure",
+          "defaultWeight": 0.144279,
+          "inverted": false,
+          "sourceLayerId": "svAdmin1Layer",
+          "sourceField": "Displacement Ratio",
+          "themeNumber": 1
+        },
+        {
+          "field": "_pillar_T2",
+          "label": "Tensions and Conflict Risk",
+          "defaultWeight": 0.104478,
+          "inverted": false,
+          "sourceLayerId": "svAdmin3Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 2
+        },
+        {
+          "field": "_pillar_T3",
+          "label": "Socioeconomic Vulnerability",
+          "defaultWeight": 0.233831,
+          "inverted": false,
+          "sourceLayerId": "svAdmin2Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 3
+        },
+        {
+          "field": "_pillar_T4",
+          "label": "Service & Infrastructure Vulnerability",
+          "defaultWeight": 0.114427,
+          "inverted": false,
+          "sourceLayerId": "svAdmin4Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 4
+        },
+        {
+          "field": "_pillar_T6",
+          "label": "Climate Risk",
+          "defaultWeight": 0.124378,
+          "inverted": false,
+          "sourceLayerId": "svClimateLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 6
+        },
+        {
+          "field": "_pillar_T7",
+          "label": "Political Vulnerability",
+          "defaultWeight": 0.094527,
+          "inverted": false,
+          "sourceLayerId": "svPoliticalLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 7
+        },
+        {
+          "field": "_pillar_T8",
+          "label": "Gender Based Vulnerabilities",
+          "defaultWeight": 0.18408,
+          "inverted": false,
+          "sourceLayerId": "svGenderLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 8
+        }
+      ]
+    }
+  },
+  "cadastre": {
+    "2": {
+      "layerId": "svAdmin3Layer",
+      "themeName": "Tensions and Conflict Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Fear of traveling within Lebanon safely",
+          "label": "Fear of traveling within Lebanon safely",
+          "defaultWeight": 0.057153,
+          "inverted": false
+        },
+        {
+          "field": "Feeling lack of safety during the night",
+          "label": "Feeling lack of safety during the night",
+          "defaultWeight": 0.175905,
+          "inverted": false
+        },
+        {
+          "field": "Inter-sectarian and inter-communal conflict incidents",
+          "label": "Inter-sectarian and inter-communal conflict incidents",
+          "defaultWeight": 0.191884,
+          "inverted": false
+        },
+        {
+          "field": "Number of crime incidents",
+          "label": "Number of crime incidents",
+          "defaultWeight": 0.180694,
+          "inverted": false
+        },
+        {
+          "field": "Number of fatalities in tension incidents",
+          "label": "Number of fatalities in tension incidents",
+          "defaultWeight": 0.244572,
+          "inverted": false
+        },
+        {
+          "field": "Number of violent incidents",
+          "label": "Number of violent incidents",
+          "defaultWeight": 0.149791,
+          "inverted": false
+        }
+      ]
+    },
+    "3": {
+      "layerId": "svAdmin2Layer",
+      "themeName": "Socioeconomic Vulnerability",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Absolute Vulnerability",
+          "label": "Poverty Level",
+          "defaultWeight": 0.389431,
+          "inverted": false
+        },
+        {
+          "field": "Household Deprivation Score",
+          "label": "Household Deprivation Score",
+          "defaultWeight": 0.433437,
+          "inverted": false
+        },
+        {
+          "field": "Nighttime light radiance",
+          "label": "Nighttime light radiance",
+          "defaultWeight": 0.177132,
+          "inverted": true
+        }
+      ]
+    },
+    "6": {
+      "layerId": "svClimateLayer",
+      "themeName": "Climate Risk",
+      "compositeField": "composite_score",
+      "mode": "theme-subindicators",
+      "indicators": [
+        {
+          "field": "Consecutive Dry Days",
+          "label": "Consecutive Dry Days",
+          "defaultWeight": 0.144493,
+          "inverted": false
+        },
+        {
+          "field": "Consecutive Wet Days",
+          "label": "Consecutive Wet Days",
+          "defaultWeight": 0.147275,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 10 mm rainfall",
+          "label": "Days with at least 10 mm rainfall",
+          "defaultWeight": 0.162035,
+          "inverted": false
+        },
+        {
+          "field": "Days withh at least 20 mm rainfall",
+          "label": "Days with at least 20 mm rainfall",
+          "defaultWeight": 0.121354,
+          "inverted": false
+        },
+        {
+          "field": "Very Hot Days (Tmax > 35°C)",
+          "label": "Very Hot Days (Tmax > 35°C)",
+          "defaultWeight": 0.138256,
+          "inverted": false
+        },
+        {
+          "field": "Hot days (Tmax > 30°C)",
+          "label": "Hot days (Tmax > 30°C)",
+          "defaultWeight": 0.086643,
+          "inverted": false
+        },
+        {
+          "field": "Forest fire risk",
+          "label": "Forest fire risk",
+          "defaultWeight": 0.092075,
+          "inverted": false
+        },
+        {
+          "field": "Annual Dry Spell Length",
+          "label": "Annual Dry Spell Length",
+          "defaultWeight": 0.107868,
+          "inverted": false
+        }
+      ]
+    },
+    "overall": {
+      "layerId": "svOverallTensionLayer",
+      "themeName": "Overall Vulnerability Index",
+      "compositeField": "overall_vulnerability_score",
+      "mode": "overall-pillars",
+      "joinKeys": [
+        "adm3_pcode",
+        "ACS_CODE",
+        "acs_code",
+        "ADM3_NAME",
+        "adm3_name"
+      ],
+      "indicators": [
+        {
+          "field": "_pillar_T1",
+          "label": "Displacement Pressure",
+          "defaultWeight": 0.302406,
+          "inverted": false,
+          "sourceLayerId": "svAdmin1Layer",
+          "sourceField": "Displacement Ratio",
+          "themeNumber": 1
+        },
+        {
+          "field": "_pillar_T2",
+          "label": "Tensions and Conflict Risk",
+          "defaultWeight": 0.407064,
+          "inverted": false,
+          "sourceLayerId": "svAdmin3Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 2
+        },
+        {
+          "field": "_pillar_T3",
+          "label": "Socioeconomic Vulnerability",
+          "defaultWeight": 0.087371,
+          "inverted": false,
+          "sourceLayerId": "svAdmin2Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 3
+        },
+        {
+          "field": "_pillar_T6",
+          "label": "Climate Risk",
+          "defaultWeight": 0.203159,
+          "inverted": false,
+          "sourceLayerId": "svClimateLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 6
+        }
+      ]
+    }
+  }
+}

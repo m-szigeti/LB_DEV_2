@@ -1,0 +1,995 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composite Tensions and Vulnerabilities Map</title>
+    
+    <!-- CSS styles -->
+    <script>
+        try {
+            if (localStorage.getItem('lb-theme') === 'dark') {
+                document.documentElement.classList.add('theme-dark');
+            }
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme_dark.css">
+    <link rel="stylesheet" href="css/info_panel.css">
+    <link rel="stylesheet" href="css/composite_weights.css">
+    <link rel="stylesheet" href="css/custom_overall_builder.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    
+    <meta name="description" content="Interactive map visualization tool for development and social vulnerability data">
+    
+    <!-- Critical inline styles -->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        /* Temporarily hide sidebar experimental-weights entry points; JS features remain. */
+        .composite-sandbox-panel {
+            display: none !important;
+        }
+        #customOverallBuilderWrap:not(:has(button:not([hidden]))) {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav id="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-cluster-left">
+                <div class="navbar-logo navbar-logo-left">
+                    <img src="assets/logo.1b5fa4604ab571b03ad2_white.png" alt="Tensions Monitoring System Lebanon" class="logo-image navbar-brand-logo">
+                </div>
+            </div>
+            <div class="navbar-center">
+                <h2 class="tool-title">Composite Tensions and Vulnerabilities Map</h2>
+                <ul class="navbar-menu">
+                    <li><a href="index.html" class="larger-nav-link nav-link-current" aria-current="page">Map</a></li>
+                    <li><a href="html/about.html" class="larger-nav-link">About Us</a></li>
+                    <li><a href="html/more.html" class="larger-nav-link">More Information</a></li>
+                </ul>
+            </div>
+            <div class="navbar-cluster-right">
+                <button type="button" class="theme-mode-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+                    <span class="theme-mode-label">Dark</span>
+                </button>
+                <div class="navbar-logo navbar-logo-right">
+                    <img src="assets/undp_logo.png" alt="UNDP Logo" class="logo-image">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main container for sidebar and map -->
+    <div class="main-container">
+        <!-- Sidebar with layer controls -->
+        <div id="sidebar">
+            <section class="sv-admin-resolution-panel" aria-label="Administrative resolution">
+                <div class="attribute-selector sv-admin-resolution-selector">
+                    <div class="sv-admin-resolution-title">Administrative resolution</div>
+                    <div class="sv-admin-resolution-buttons" role="group" aria-label="Administrative resolution">
+                        <button type="button" class="sv-admin-resolution-btn" data-resolution="cadastre">
+                            <span class="sv-admin-resolution-label">Cadastre</span>
+                        </button>
+                        <button type="button" class="sv-admin-resolution-btn active" data-resolution="district">
+                            <span class="sv-admin-resolution-label">District</span>
+                        </button>
+                        <button type="button" class="sv-admin-resolution-btn" data-resolution="governorate">
+                            <span class="sv-admin-resolution-label">Governorate</span>
+                        </button>
+                    </div>
+                    <div class="sv-map-display-controls" role="group" aria-label="Map display options">
+                        <button
+                            type="button"
+                            id="mapDisplayLabelsBtn"
+                            class="sv-map-display-btn"
+                            aria-pressed="false"
+                            title="Show place names on polygons. At cadastre, only polygons large enough for the name are labeled."
+                        >
+                            Show labels
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+<!-- Vulnerability Dropdown -->
+<div class="layer-group">
+    <!-- Composite Indexes Dropdown -->
+<div class="layer-group">
+    <button class="dropdown-btn social-vulnerability-btn sv-sidebar-section-dropdown"><strong>Composite Indexes</strong></button>
+    <div class="dropdown-container">
+        <div class="sv-composite-index-panel">
+            <div class="sv-composite-master-wrap">
+                <div class="sv-layer-toggle-row sv-composite-master-row">
+                    <input type="checkbox" id="svOverallTensionLayer" class="sv-layer-toggle-input" name="svLayer" value="overall" checked>
+                    <label class="sv-layer-toggle-btn sv-composite-master-btn" for="svOverallTensionLayer">
+                        <span class="sv-layer-toggle-text">Overall Vulnerability Index</span>
+                        <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                    </label>
+                    <button type="button" class="sv-isolate-btn" data-isolate-layer="svOverallTensionLayer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button>
+                </div>
+            </div>
+
+            <div id="svCustomOverallRow" class="sv-layer-toggle-row sv-composite-master-row" hidden>
+                <input type="checkbox" id="svCustomOverallLayer" class="sv-layer-toggle-input" name="svLayer" value="customOverall" disabled>
+                <label class="sv-layer-toggle-btn sv-composite-master-btn sv-custom-overall-btn" for="svCustomOverallLayer">
+                    <span class="sv-layer-toggle-text">Custom Overall Index</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+                <button type="button" class="sv-isolate-btn" data-isolate-layer="svCustomOverallLayer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button>
+            </div>
+
+            <div id="customOverallBuilderWrap" class="custom-overall-builder-wrap">
+                <button type="button" id="customOverallDeleteBtn" class="custom-overall-btn custom-overall-btn-danger" hidden>
+                    Delete custom index
+                </button>
+                <button type="button" id="customOverallExportBtn" class="custom-overall-btn" hidden>
+                    Export side by side comparison
+                </button>
+            </div>
+
+            <details class="composite-sandbox-panel" data-sandbox-layer="svOverallTensionLayer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+
+            <div class="sv-composite-pillars-label" role="presentation">Composite Indexes</div>
+
+            <!-- Composite index pillar layer toggles -->
+            <div class="sv-radio-group sv-composite-layers sv-composite-pillars">
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svAdmin3Layer" class="sv-layer-toggle-input" name="svLayer" value="admin3">
+                <label class="sv-layer-toggle-btn" for="svAdmin3Layer">
+                    <span class="sv-layer-toggle-text">Tensions and Conflict Risk</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svAdmin3Layer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svPeaceSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svAdmin3Layer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Tensions and Conflict Risk sub-indicators"></div>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svAdmin3Layer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svAdmin1Layer" class="sv-layer-toggle-input" name="svLayer" value="admin1">
+                <label class="sv-layer-toggle-btn" for="svAdmin1Layer">
+                    <span class="sv-layer-toggle-text">Displacement Pressure</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svAdmin1Layer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svDisplacementSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svAdmin1Layer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Displacement Pressure sub-indicators"></div>
+            </div>
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svAdmin2Layer" class="sv-layer-toggle-input" name="svLayer" value="admin2">
+                <label class="sv-layer-toggle-btn" for="svAdmin2Layer">
+                    <span class="sv-layer-toggle-text">Socioeconomic Vulnerability</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svAdmin2Layer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svEconomicSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svAdmin2Layer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Socioeconomic Vulnerability sub-indicators"></div>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svAdmin2Layer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            <div class="sv-layer-toggle-row sv-service-stress-row">
+                <input type="checkbox" id="svAdmin4Layer" class="sv-layer-toggle-input" name="svLayer" value="admin4">
+                <label class="sv-layer-toggle-btn" for="svAdmin4Layer">
+                    <span class="sv-layer-toggle-text">Service &amp; Infrastructure Vulnerability</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svAdmin4Layer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svServiceSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svAdmin4Layer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Service &amp; Infrastructure Vulnerability sub-indicators"></div>
+            </div>
+            <div id="svServicePriorityWrap" class="sv-service-priority-wrap" hidden>
+                <button type="button" id="svServicePriorityToggle" class="sv-priority-btn" aria-pressed="false">
+                    show priority
+                </button>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svAdmin4Layer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svClimateLayer" class="sv-layer-toggle-input" name="svLayer" value="climate">
+                <label class="sv-layer-toggle-btn" for="svClimateLayer">
+                    <span class="sv-layer-toggle-text">Climate Risk</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svClimateLayer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svClimateSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svClimateLayer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Climate Risk sub-indicators"></div>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svClimateLayer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svPoliticalLayer" class="sv-layer-toggle-input" name="svLayer" value="political">
+                <label class="sv-layer-toggle-btn" for="svPoliticalLayer">
+                    <span class="sv-layer-toggle-text">Political Vulnerability</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svPoliticalLayer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svPoliticalSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svPoliticalLayer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Political Vulnerability sub-indicators"></div>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svPoliticalLayer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            <div class="sv-layer-toggle-row">
+                <input type="checkbox" id="svGenderLayer" class="sv-layer-toggle-input" name="svLayer" value="gender">
+                <label class="sv-layer-toggle-btn" for="svGenderLayer">
+                    <span class="sv-layer-toggle-text">Gender Based Vulnerabilities</span>
+                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                </label>
+            <button type="button" class="sv-isolate-btn" data-isolate-layer="svGenderLayer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
+            <div id="svGenderSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svGenderLayer" hidden>
+                <div class="sv-subindicators-header">
+                    <span class="sv-subindicators-title">Sub-indicators</span>
+                    <span class="sv-subindicators-badge">Single select</span>
+                </div>
+                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
+                <div class="sv-subindicator-chips" role="group" aria-label="Gender Based Vulnerabilities sub-indicators"></div>
+            </div>
+            <details class="composite-sandbox-panel" data-sandbox-layer="svGenderLayer" hidden>
+                <summary class="composite-sandbox-summary">
+                    Weights <span class="composite-sandbox-badge">experimental</span>
+                </summary>
+                <div class="composite-sandbox-body">
+                    <div class="composite-sandbox-error" hidden></div>
+                    <div class="composite-sandbox-sliders"></div>
+                    <div class="composite-sandbox-actions">
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
+                    </div>
+                </div>
+            </details>
+            </div>
+            </div>
+        
+        <!-- Single opacity control for the selected layer -->
+        <div class="layer-controls">
+            <div class="opacity-control sv-opacity-control">
+                <label for="svOpacity">Opacity</label>
+                <input type="range" id="svOpacity" min="0" max="1" step="0.1" value="0.6">
+                <span id="svOpacityValue">60%</span>
+            </div>
+            
+            <div class="color-ramp-selector">
+                <label for="svColorRamp">Color Scheme:</label>
+                <select id="svColorRamp"></select>
+                <div id="svColorPreview" class="color-preview"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- <button class="dropdown-btn sv-sidebar-section-dropdown"><strong>Perception Data</strong></button>
+    <div class="dropdown-container">
+        <div class="layer-checkbox sv-radio-option">
+            <input type="checkbox" id="vulnerabilityCadastreLayer">
+            <label for="vulnerabilityCadastreLayer">Cadastre level data</label>
+        </div>
+
+        <div class="layer-controls" style="display: none;">
+            <div class="opacity-control">
+                <label for="vulnerabilityOpacity">Opacity</label>
+                <input type="range" id="vulnerabilityOpacity" min="0" max="1" step="0.1" value="0.5">
+                <span id="vulnerabilityOpacityValue">50%</span>
+            </div>
+
+            <div class="attribute-selector">
+                <label for="vulnerabilityAttribute">Indicator to Display:</label>
+                <select id="vulnerabilityAttribute"></select>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+
+
+            <!-- Stressors (same sidebar UI pattern as Composite Indexes) -->
+            <div class="layer-group">
+                <button class="dropdown-btn sv-sidebar-section-dropdown stressors-section-btn"><strong>Stressors</strong></button>
+                <div class="dropdown-container">
+                    <div class="sv-composite-index-panel sv-stressors-panel">
+                        <div class="sv-radio-group sv-composite-layers sv-composite-pillars sv-stressor-layers">
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="roadStatusLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="roadStatusLayer">
+                                    <span class="sv-layer-toggle-text">Road Access Status</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div id="svRoadStatusControlsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap sv-stressor-controls-wrap" hidden>
+                                <div class="escalation-time-control">
+                                    <div class="sv-subindicators-header">
+                                        <span class="sv-subindicators-title" id="roadStatusTimeLabel">03/09/26</span>
+                                    </div>
+                                    <input type="range" id="roadStatusTimeSlider" class="escalation-time-slider" min="0" max="1" step="1" value="1" aria-labelledby="roadStatusTimeLabel" aria-label="Road access date">
+                                    <div class="escalation-time-slider-ticks" id="roadStatusTimeTicks"></div>
+                                </div>
+                            </div>
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="escalationLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="escalationLayer">
+                                    <span class="sv-layer-toggle-text">Collective Shelter Status</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div id="svEscalationControlsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap sv-stressor-controls-wrap" hidden>
+                                <div class="escalation-time-control">
+                                    <div class="sv-subindicators-header">
+                                        <span class="sv-subindicators-title" id="escalationTimeLabel">03/09/26</span>
+                                    </div>
+                                    <input type="range" id="escalationTimeSlider" class="escalation-time-slider" min="0" max="3" step="1" value="3" aria-labelledby="escalationTimeLabel" aria-label="Collective shelter date">
+                                    <div class="escalation-time-slider-ticks" id="escalationTimeTicks"></div>
+                                </div>
+                            </div>
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="ttfHotspotsLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="ttfHotspotsLayer">
+                                    <span class="sv-layer-toggle-text">TTF Hotspots (Q1 2026)</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="populationLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="populationLayer">
+                                    <span class="sv-layer-toggle-text">Population</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="pilotZonesLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="pilotZonesLayer">
+                                    <span class="sv-layer-toggle-text">Pilot Zones</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="yellowLineLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="yellowLineLayer">
+                                    <span class="sv-layer-toggle-text">Areas affected by Israel’s continued presence and restricted access in southern Lebanon</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="svPopulationSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap sv-stressor-subindicators-wrap" data-subindicator-layer="populationLayer" hidden>
+                            <div class="sv-subindicators-header">
+                                <span class="sv-subindicators-title">Population columns</span>
+                                <span class="sv-subindicators-badge">Single select</span>
+                            </div>
+                            <p class="sv-subindicators-hint">Select one population group, or none to show all populations.</p>
+                            <div class="sv-subindicator-chips" role="group" aria-label="Population sub-indicators"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UNDP Intervention Mapping (own sidebar section, after Stressors) -->
+            <div class="layer-group">
+                <button class="dropdown-btn sv-sidebar-section-dropdown intervention-mapping-section-btn"><strong>UNDP Intervention Mapping</strong></button>
+                <div class="dropdown-container">
+                    <div class="sv-composite-index-panel sv-intervention-mapping-panel">
+                        <div class="sv-radio-group sv-composite-layers sv-composite-pillars sv-intervention-mapping-layers">
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="interventionMappingLayer" class="sv-layer-toggle-input">
+                                <label class="sv-layer-toggle-btn" for="interventionMappingLayer">
+                                    <span class="sv-layer-toggle-text">UNDP Intervention Mapping</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+
+            <!-- <div class="layer-group">
+                <button class="dropdown-btn"><strong>Subnational Statistics</strong></button>
+                <div class="dropdown-container">
+                    
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="geojsonLayer">
+                        <label for="geojsonLayer">Statistics: Governorates</label>
+                    </div>
+                    
+                    <div class="layer-controls" style="display: none;">
+                        <div class="opacity-control">
+                            <label for="geojsonOpacity">Opacity</label>
+                            <input type="range" id="geojsonOpacity" min="0" max="1" step="0.1" value="0.5">
+                            <span id="geojsonOpacityValue">50%</span>
+                        </div>
+                        
+                        <div class="attribute-selector">
+                            <label for="vectorAttribute1">Indicator to Display:</label>
+                            <select id="vectorAttribute1"></select>
+                        </div>
+                        
+                        <div class="color-ramp-selector">
+                            <label for="vectorColorRamp1">Color Scheme:</label>
+                            <select id="vectorColorRamp1"></select>
+                            <div id="vectorColorPreview1" class="color-preview"></div>
+                        </div>
+                    </div>
+                    
+         
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="geojsonLayer2">
+                        <label for="geojsonLayer2">Statistics: Districts</label>
+                    </div>
+                    
+                    <div class="layer-controls" style="display: none;">
+                        <div class="opacity-control">
+                            <label for="geojsonOpacity2">Opacity</label>
+                            <input type="range" id="geojsonOpacity2" min="0" max="1" step="0.1" value="0.4">
+                            <span id="geojsonOpacityValue2">50%</span>
+                        </div>
+                        
+                        <div class="attribute-selector">
+                            <label for="vectorAttribute2">Indicator to Display:</label>
+                            <select id="vectorAttribute2"></select>
+                        </div>
+                        
+                        <div class="color-ramp-selector">
+                            <label for="vectorColorRamp2">Color Scheme:</label>
+                            <select id="vectorColorRamp2"></select>
+                            <div id="vectorColorPreview2" class="color-preview"></div>
+                        </div>
+                    </div>
+              
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="geojsonLayer3">
+                        <label for="geojsonLayer3">Statistics: Cadastre</label>
+                    </div>
+                    
+                    <div class="layer-controls" style="display: none;">
+                        <div class="opacity-control">
+                            <label for="geojsonOpacity3">Opacity</label>
+                            <input type="range" id="geojsonOpacity3" min="0" max="1" step="0.1" value="0.4">
+                            <span id="geojsonOpacityValue3">50%</span>
+                        </div>
+                        
+                        <div class="attribute-selector">
+                            <label for="vectorAttribute3">Indicator to Display:</label>
+                            <select id="vectorAttribute3"></select>
+                        </div>
+                        
+                        <div class="color-ramp-selector">
+                            <label for="vectorColorRamp3">Color Scheme:</label>
+                            <select id="vectorColorRamp3"></select>
+                            <div id="vectorColorPreview3" class="color-preview"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            
+
+            <!-- Raster Layers Dropdown -->
+            <div class="layer-group">
+                <button class="dropdown-btn"><strong>High Resolution Maps</strong></button>
+                <div class="dropdown-container">
+                   
+                    <template id="raster-layer-template">
+                        <div class="layer-checkbox">
+                            <input type="checkbox" id="layerId">
+                            <label for="layerId">Layer Name</label>
+                        </div>
+                        <div class="opacity-control">
+                            <label for="opacityId">Opacity</label>
+                            <input type="range" id="opacityId" min="0" max="1" step="0.1" value="1">
+                            <span id="opacityValueId">100%</span>
+                        </div>
+                    </template>
+                  
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer3">
+                        <label for="tiffLayer3">Social Vulnerability</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity3">Opacity</label>
+                        <input type="range" id="tiffOpacity3" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue3">100%</span>
+                    </div>
+                  
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="streetNetworkLayer">
+                        <label for="streetNetworkLayer">Street Network</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="streetNetworkOpacityValue">Opacity</label>
+                        <input type="range" id="streetNetworkOpacityValue" min="0" max="1" step="0.1" value="1">
+                        <span id="streetNetworkOpacity">100%</span>
+                    </div>
+                
+                   
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer1">
+                        <label for="tiffLayer1">Cell Tower Density</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity1">Opacity</label>
+                        <input type="range" id="tiffOpacity1" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue1">100%</span>
+                    </div>
+                    
+                   
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer2">
+                        <label for="tiffLayer2">Population Density</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity2">Opacity</label>
+                        <input type="range" id="tiffOpacity2" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue2">100%</span>
+                    </div>
+                    
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer4">
+                        <label for="tiffLayer4">Relative Wealth</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity4">Opacity</label>
+                        <input type="range" id="tiffOpacity4" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue4">100%</span>
+                    </div>                    
+                
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer6">
+                        <label for="tiffLayer6">Plant Health</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity6">Opacity</label>
+                        <input type="range" id="tiffOpacity6" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue6">100%</span>
+                    </div>                     
+                    
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer7">
+                        <label for="tiffLayer7">Conflicts</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity7">Opacity</label>
+                        <input type="range" id="tiffOpacity7" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue7">100%</span>
+                    </div>  
+                    
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="tiffLayer8">
+                        <label for="tiffLayer8">Temperature</label>
+                    </div>
+                    <div class="opacity-control" style="display: none;">
+                        <label for="tiffOpacity8">Opacity</label>
+                        <input type="range" id="tiffOpacity8" min="0" max="1" step="0.1" value="1">
+                        <span id="tiffOpacityValue8">100%</span>
+                    </div>  
+                </div>
+            </div>
+
+            
+            <div class="layer-group">
+                <button class="dropdown-btn"><strong>Survey Data</strong></button>
+                <div class="dropdown-container">
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="pointLayer">
+                        <label for="pointLayer">Household Survey Statistics</label>
+                    </div>
+                    <div class="layer-controls" style="display: none;">
+                        <div class="opacity-control">
+                            <label for="pointOpacity">Opacity</label>
+                            <input type="range" id="pointOpacity" min="0" max="1" step="0.1" value="1">
+                            <span id="pointOpacityValue">100%</span>
+                        </div>
+                        <div class="attribute-selector">
+                            <label for="pointValueSelector">Value to Display:</label>
+                            <select id="pointValueSelector"></select>
+                        </div>
+                        <div class="color-ramp-selector">
+                            <label for="pointColorRamp">Color Scheme:</label>
+                            <select id="pointColorRamp"></select>
+                            <div id="pointColorPreview" class="color-preview"></div>
+                        </div>
+                    </div>
+                    <div class="layer-checkbox">
+                        <input type="checkbox" id="pointLayer2">
+                        <label for="pointLayer2">Cities</label>
+                    </div>
+                    <div class="layer-controls" style="display: none;">
+                        <div class="opacity-control">
+                            <label for="pointOpacity2">Opacity</label>
+                            <input type="range" id="pointOpacity2" min="0" max="1" step="0.1" value="1">
+                            <span id="pointOpacityValue2">100%</span>
+                        </div>
+                        <div class="attribute-selector">
+                            <label for="pointValueSelector2">Value to Display:</label>
+                            <select id="pointValueSelector2"></select>
+                        </div>
+                        <div class="color-ramp-selector">
+                            <label for="pointColorRamp2">Color Scheme:</label>
+                            <select id="pointColorRamp2"></select>
+                            <div id="pointColorPreview2" class="color-preview2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="map-features-sidebar-slot" class="map-features-sidebar-slot"></div>
+        </div>
+        <div class="left-sidebar-resize-handle" id="leftSidebarResizeHandle" role="separator" aria-orientation="vertical" aria-label="Resize left sidebar" tabindex="0"></div>
+        
+        <!-- Map workspace -->
+        <div class="map-panel">
+            <div class="map-aoi-toolbar">
+                <button
+                    type="button"
+                    id="map-aoi-select-btn"
+                    class="map-aoi-select-btn"
+                    aria-pressed="false"
+                    title="Select polygons for area of interest analysis"
+                >
+                    Select Area of Interest
+                </button>
+                <button
+                    type="button"
+                    id="map-aoi-lasso-btn"
+                    class="map-aoi-select-btn"
+                    aria-pressed="false"
+                    title="Draw a lasso to add polygons to the area of interest"
+                >
+                    Lasso Select
+                </button>
+                <button
+                    type="button"
+                    id="customOverallOpenBtn"
+                    class="map-aoi-select-btn map-custom-index-btn"
+                    title="Build a custom overall index"
+                >
+                    Build custom Index
+                </button>
+            </div>
+
+            <!-- Statistics container -->
+            <div id="stats-container" style="display: none; position: absolute; top: 10px; right: 10px; z-index: 1000; padding: 10px; background: white; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"></div>
+
+            <!-- Map container left -->
+            <div id="map"></div>
+
+            <div id="compositeSandboxBanner" class="composite-sandbox-banner" hidden>
+                <span id="compositeSandboxBannerText" class="composite-sandbox-banner-text">
+                    Sandbox - viewing After (experimental weighted composite).
+                </span>
+                <div id="compositeSandboxCompareBanner" class="composite-sandbox-compare-wrap composite-sandbox-compare-wrap-banner" hidden>
+                    <div class="composite-sandbox-compare-toggle" role="group" aria-label="Compare before and after composite scores">
+                        <button type="button" class="composite-sandbox-compare-btn" data-view="before" aria-pressed="false">Before</button>
+                        <button type="button" class="composite-sandbox-compare-btn is-active" data-view="after" aria-pressed="true">After</button>
+                    </div>
+                </div>
+                <div id="compositeSandboxDisplayBanner" class="composite-sandbox-compare-wrap composite-sandbox-compare-wrap-banner" hidden aria-hidden="true" style="display: none !important;">
+                    <!-- Display mode: Show Color only lives in Advanced Options; Color is per layer. -->
+                </div>
+                <button type="button" id="compositeSandboxBannerExportBtn" class="composite-sandbox-btn composite-sandbox-btn-secondary" title="Saves GeoJSON + weights CSV into exports/custom_weighted (uses local export helper on port 8765)">
+                    Export to folder
+                </button>
+                <button type="button" id="compositeSandboxBannerDeleteBtn" class="composite-sandbox-btn composite-sandbox-btn-danger">
+                    Delete weighted map
+                </button>
+            </div>
+
+            <div id="compositeSandboxComputingOverlay" class="composite-sandbox-computing-overlay" hidden>
+                <div class="composite-sandbox-computing-card">
+                    <div class="loading-spinner"></div>
+                    <span>Calculating weighted composite...</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div id="legend" class="legend"></div>
+        </div>
+
+        <!-- Docked analysis sidebar -->
+        <aside id="analysis-sidebar" class="analysis-sidebar">
+            <div class="analysis-sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize analysis panel"></div>
+            <div id="info-panel-slot" class="info-panel-slot"></div>
+        </aside>
+    </div>
+    
+    <!-- Information Popup -->
+    <div id="info-popup" class="info-popup" style="display: none;">
+        <div class="info-popup-content">
+            <div class="info-popup-header">
+                <h3 id="info-popup-title">Area Information</h3>
+                <div class="info-popup-header-end">
+                    <span id="info-popup-arabic-title" class="info-popup-arabic-title" dir="rtl" lang="ar" hidden></span>
+                    <button id="info-popup-close" class="info-popup-close">&times;</button>
+                </div>
+            </div>
+            <div id="info-popup-body" class="info-popup-body">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Experimental Custom Overall builder modal -->
+    <div id="customOverallModal" class="custom-overall-modal" hidden>
+        <div id="customOverallModalBackdrop" class="custom-overall-modal-backdrop" aria-hidden="true"></div>
+        <div class="custom-overall-modal-card" role="dialog" aria-modal="true" aria-labelledby="customOverallModalTitle">
+            <div class="custom-overall-modal-header">
+                <div>
+                    <h2 id="customOverallModalTitle">Build custom overall index</h2>
+                    <p id="customOverallModalSubtitle" class="custom-overall-modal-subtitle">
+                        Select themes and sub-indicators. Scoring follows the official recipe (median impute, min-max, Kendall tau weights, weighted sum).
+                    </p>
+                </div>
+                <button type="button" id="customOverallModalClose" class="custom-overall-modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="custom-overall-modal-body">
+                <div id="customOverallModalError" class="custom-overall-modal-error" hidden></div>
+                <div id="customOverallModalStatus" class="custom-overall-modal-status" hidden></div>
+                <div id="customOverallThemeList" class="custom-overall-theme-list"></div>
+            </div>
+            <div class="custom-overall-modal-footer">
+                <button type="button" id="customOverallModalCancel" class="custom-overall-btn-secondary">Cancel</button>
+                <button type="button" id="customOverallModalCreate" class="custom-overall-btn-primary">Create custom overall</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- External library scripts -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" 
+  integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" 
+  crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.15.0/proj4.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.sync@0.2.4/L.Map.Sync.min.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/teastman/Leaflet.pattern@master/dist/leaflet.pattern.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Application scripts -->
+    <script type="module" src="js/split-map.js"></script>
+    <script type="module" src="js/color_scales.js"></script>
+    <script type="module" src="js/color_ramp_selector.js"></script>
+    <script type="module" src="js/zoom-adaptive-tiff-loader.js"></script>
+    <script type="module" src="js/vector_layers.js"></script>
+    <script type="module" src="js/layer_controls.js"></script>
+    <script type="module" src="js/legend.js"></script>
+    <script type="module" src="js/basemaps.js"></script>
+    <script type="module" src="js/info_popup.js"></script>
+    <script type="module" src="js/welcome_popup.js"></script>
+    <script type="module" src="js/main.js?v=welcome-tab"></script>
+    
+    <!-- UI initialization script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide all selectors initially
+            document.querySelectorAll('.attribute-selector:not(.sv-admin-resolution-selector), .color-ramp-selector').forEach(function(elem) {
+                elem.style.display = 'none';
+            });
+            
+            // Handle Admin Level 1
+            setupLayerControls('geojsonLayer');
+            
+            // Handle Admin Level 2
+            setupLayerControls('geojsonLayer2');
+            
+            // Handle Admin Level 3
+            setupLayerControls('geojsonLayer3');
+
+            // Handle Vulnerability Cadastre layer
+            setupLayerControls('vulnerabilityCadastreLayer');
+            
+            // Handle Social Vulnerability radio buttons
+            setupSVRadioControls();
+            
+            // Handle Point Layer
+            setupPointControls();
+            
+            // Helper function to set up layer control visibility
+            function setupLayerControls(layerId) {
+                const checkbox = document.getElementById(layerId);
+                if (!checkbox) return;
+                const controlsContainer = checkbox.closest('.layer-checkbox').nextElementSibling;
+                
+                if (controlsContainer) {
+                    const attributeSelector = controlsContainer.querySelector('.attribute-selector');
+                    const colorSelector = controlsContainer.querySelector('.color-ramp-selector');
+                    
+                    const updateVisibility = () => {
+                        controlsContainer.style.display = checkbox.checked ? 'block' : 'none';
+                        if (attributeSelector) attributeSelector.style.display = checkbox.checked ? 'block' : 'none';
+                        if (colorSelector) colorSelector.style.display = checkbox.checked ? 'block' : 'none';
+                    };
+                    
+                    checkbox.addEventListener('change', updateVisibility);
+                    // Initialize visibility on load
+                    updateVisibility();
+                }
+            }
+            
+            // Helper function for raster layers (High Resolution Maps)
+            function setupRasterLayerControls(layerId) {
+                const checkbox = document.getElementById(layerId);
+                if (!checkbox) return;
+                const opacityControl = checkbox.closest('.layer-checkbox')?.nextElementSibling;
+                
+                if (checkbox && opacityControl && opacityControl.classList.contains('opacity-control')) {
+                    checkbox.addEventListener('change', function() {
+                        opacityControl.style.display = this.checked ? 'block' : 'none';
+                    });
+                }
+            }
+            
+            // Helper function for point layers
+            function setupPointControls() {
+                const pointCheckbox = document.getElementById('pointLayer');
+                const pointControlsContainer = pointCheckbox.closest('.layer-checkbox').nextElementSibling;
+                
+                const pointCheckbox2 = document.getElementById('pointLayer2');
+                const pointControlsContainer2 = pointCheckbox2.closest('.layer-checkbox').nextElementSibling;
+                
+                if (pointCheckbox && pointControlsContainer) {
+                    pointCheckbox.addEventListener('change', function() {
+                        pointControlsContainer.style.display = this.checked ? 'block' : 'none';
+                    });
+                }
+                
+                if (pointCheckbox2 && pointControlsContainer2) {
+                    pointCheckbox2.addEventListener('change', function() {
+                        pointControlsContainer2.style.display = this.checked ? 'block' : 'none';
+                    });
+                }
+            }
+            
+            // Setup all raster layer controls
+            setupRasterLayerControls('tiffLayer1');
+            setupRasterLayerControls('tiffLayer2'); 
+            setupRasterLayerControls('tiffLayer3');
+            setupRasterLayerControls('tiffLayer4');
+            setupRasterLayerControls('tiffLayer5');
+            setupRasterLayerControls('tiffLayer6');
+            setupRasterLayerControls('tiffLayer7');
+            setupRasterLayerControls('tiffLayer8');
+            setupRasterLayerControls('streetNetworkLayer');
+            
+            // Helper function for Social Vulnerability checkbox controls
+            function setupSVRadioControls() {
+                const svCheckboxes = document.querySelectorAll('input[name="svLayer"]');
+                const controlsContainer = document.querySelector('.social-vulnerability-btn').nextElementSibling.querySelector('.layer-controls');
+                
+                svCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        // This is handled by the main layer controls, but we need to track state for UI
+                        setTimeout(() => {
+                            const anyChecked = Array.from(svCheckboxes).some(r => r.checked);
+                            if (controlsContainer) {
+                                controlsContainer.style.display = anyChecked ? 'block' : 'none';
+                            }
+                        }, 10);
+                    });
+                });
+                
+                // Show controls by default if at least one layer is checked
+                if (controlsContainer) {
+                    const anyChecked = Array.from(svCheckboxes).some(r => r.checked);
+                    controlsContainer.style.display = anyChecked ? 'block' : 'none';
+                }
+            }
+            
+            // Set up point layer controls
+            function setupPointControls() {
+                const pointCheckbox = document.getElementById('pointLayer');
+                const pointSelector = document.getElementById('pointValueSelector');
+                const colorSelector = document.getElementById('pointColorRamp').parentElement;
+                
+                if (pointCheckbox && pointSelector) {
+                    // Initially hide the selectors
+                    pointSelector.parentElement.style.display = 'none';
+                    if (colorSelector) colorSelector.style.display = 'none';
+                    
+                    pointCheckbox.addEventListener('change', function() {
+                        // Show/hide the selectors based on checkbox state
+                        pointSelector.parentElement.style.display = this.checked ? 'block' : 'none';
+                        if (colorSelector) colorSelector.style.display = this.checked ? 'block' : 'none';
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gender icons — diamond proposals</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; background: #f1f5f9; color: #0f172a; margin: 0; }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    h2 { font-size: 15px; margin: 28px 0 8px; font-weight: 600; }
+    .hint { font-size: 13px; color: #64748b; margin: 0 0 14px; max-width: 54rem; line-height: 1.45; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 14px; width: 150px; text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .card svg { width: 88px; height: 88px; display: block; margin: 0 auto; }
+    .card.tiny { width: 108px; }
+    .card.tiny svg { width: 28px; height: 28px; }
+    .card strong { display: block; margin-top: 8px; font-size: 13px; }
+    .card .blurb { display: block; margin-top: 4px; font-size: 11px; color: #64748b; line-height: 1.35; }
+    .on-dark { background: #0f172a; }
+    .on-dark strong { color: #e2e8f0; }
+    .on-dark .blurb { color: #94a3b8; }
+    .on-map { background: #dce7d4; }
+    .on-sat { background: #2a3324; }
+    .on-sat strong { color: #e2e8f0; }
+    .on-sat .blurb { color: #a8b5a0; }
+    .split {
+      background: linear-gradient(90deg, #dce7d4 50%, #0f172a 50%);
+    }
+    .split strong { color: #0f172a; text-shadow: 0 0 6px #fff, 0 0 6px #fff; }
+    .legend-strip {
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px 16px; margin: 8px 0 0; max-width: 44rem;
+    }
+    .legend-strip.dark {
+      background: #0f172a; border-color: #334155; color: #e2e8f0;
+    }
+    .legend-strip .item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; }
+    .legend-strip.dark .item { color: #e2e8f0; }
+    .legend-strip svg { width: 22px; height: 22px; }
+    .note {
+      background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px;
+      padding: 10px 12px; font-size: 12px; color: #3730a3; max-width: 54rem; margin: 0 0 18px; line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gender Based Vulnerabilities — diamond icon proposals</h1>
+  <p class="hint">
+    Same silhouette at every class: a rounded diamond. Intensity is carried by
+    <strong>color</strong>, or by <strong>gray + line weight</strong>.
+    Every mark has a pale fill or a light halo so Low / Medium / High stay distinct on dark basemaps
+    (Carto Dark, Stadia Dark, satellite) as well as on light tiles.
+  </p>
+  <p class="note">
+    Shared geometry: <code>M50 16 L84 50 L50 84 L16 50 Z</code>, round joins.
+    Best dual-background reads: <strong>A (gray weight)</strong>, <strong>C (combined gray)</strong>,
+    and <strong>D (traffic-light fill)</strong>. Nested set <strong>G</strong> is the most class-distinct at 28px even in grayscale.
+  </p>
+
+  <!-- ============================================================ A -->
+  <h2>A — Gray + line weight (pale fill)</h2>
+  <p class="hint">
+    Off-white diamond so the shape always pops on dark tiles. Class is stroke only:
+    light/thin → mid → near-black/heavy.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="A Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#A3A3A3" stroke-width="3.2" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">#A3A3A3 · stroke 3.2</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="A Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#525252" stroke-width="6.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">#525252 · stroke 6.5</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="A High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#141414" stroke-width="10.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">#141414 · stroke 10.5</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ B -->
+  <h2>B — Gray fill levels (same weight, light rim)</h2>
+  <p class="hint">
+    Fill steps light → mid → near-black. A light rim keeps High visible on dark tiles;
+    the dark fill keeps it visible on light tiles.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="B Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EDEDED" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EDEDED" stroke="#737373" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">fill #EDEDED</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="B Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#6B6B6B" stroke="#D4D4D4" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">fill #6B6B6B · light rim</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="B High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">fill #141414 · white rim</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ C -->
+  <h2>C — Combined gray (fill + weight)</h2>
+  <p class="hint">
+    Light/thin → mid → black/heavy with a light halo. Strongest grayscale step at marker size.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="C Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#B0B0B0" stroke-width="3.2" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">pale + thin</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="C Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#2A2A2A" stroke-width="6.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">mid fill + medium stroke</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="C High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="10.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">black fill + heavy light rim</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ D -->
+  <h2>D — Traffic-light fills</h2>
+  <p class="hint">
+    Same diamond, class by hue. White halo + dark edge so greens/ambers/reds stay clear on dark and satellite tiles.
+    Matches Service layer colors: Low <code>#22C55E</code> · Medium <code>#F59E0B</code> · High <code>#DC2626</code>.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="D Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#166534" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">green + white halo</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="D Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">amber + white halo</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="D High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">red + white halo</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ E -->
+  <h2>E — Theme pink fills (white → dark pink ramp)</h2>
+  <p class="hint">
+    Tied to the layer’s <code>whiteToDarkPink</code> colors. High uses a light rim so the deep pink does not vanish on dark tiles.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="E Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F9A8D4" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">#F9A8D4</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="E Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EC4899" stroke="#9D174D" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">#EC4899</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="E High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#BE185D" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#BE185D" stroke="#FCE7F3" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">#BE185D · light rim</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ F -->
+  <h2>F — Color + line weight (outline diamonds)</h2>
+  <p class="hint">
+    Pale fill, class by hue <em>and</em> stroke weight. Hue for quick scan, weight for grayscale / color-vision backup.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="F Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#16A34A" stroke-width="3.2" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">green · stroke 3.2</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="F Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#D97706" stroke-width="6.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">amber · stroke 6.5</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="F High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#B91C1C" stroke-width="10.5" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">red · stroke 10.5</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ G -->
+  <h2>G — Nested diamonds (structure, not only color)</h2>
+  <p class="hint">
+    One outline → two outlines → solid inner. Reads as Low / Medium / High even if color is ignored.
+    Shown here in gray; the same nesting works with the traffic-light or pink fills.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="G Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#A3A3A3" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">single outline</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="G Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#525252" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M50 36 L64 50 L50 64 L36 50 Z" fill="none" stroke="#525252" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">outer + inner outline</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="G High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#141414" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">solid inner diamond</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ H -->
+  <h2>H — Diamond + equals (optional equality mark)</h2>
+  <p class="hint">
+    Same pale diamond as A, with an equals sign inside. Class still from gray + weight.
+    The bars stay short of the corners so they do not merge with a heavy outline at 28px.
+  </p>
+  <div class="row">
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="H Low">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#A3A3A3" stroke-width="3.2" stroke-linejoin="round"/>
+        <g fill="none" stroke="#A3A3A3" stroke-width="3.2" stroke-linecap="round">
+          <path d="M38 43 H62"/><path d="M38 57 H62"/>
+        </g>
+      </svg>
+      <strong>Low</strong>
+      <span class="blurb">light =</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="H Medium">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#525252" stroke-width="6.5" stroke-linejoin="round"/>
+        <g fill="none" stroke="#525252" stroke-width="6.5" stroke-linecap="round">
+          <path d="M38 42 H62"/><path d="M38 58 H62"/>
+        </g>
+      </svg>
+      <strong>Medium</strong>
+      <span class="blurb">mid =</span>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 100 100" aria-label="H High">
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="8" stroke-linejoin="round"/>
+        <g fill="none" stroke="#F5F5F5" stroke-width="8" stroke-linecap="round">
+          <path d="M38 41 H62"/><path d="M38 59 H62"/>
+        </g>
+      </svg>
+      <strong>High</strong>
+      <span class="blurb">inverted = on black</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ map size -->
+  <h2>At map-marker size (~28px)</h2>
+  <p class="hint">This is the unclustered cadastre default. Compare class steps, not just the large cards.</p>
+  <div class="row">
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#A3A3A3" stroke-width="3.2" stroke-linejoin="round"/></svg><strong>A Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="14" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#525252" stroke-width="6.5" stroke-linejoin="round"/></svg><strong>A Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="16" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#141414" stroke-width="10.5" stroke-linejoin="round"/></svg><strong>A High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EDEDED" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EDEDED" stroke="#737373" stroke-width="5" stroke-linejoin="round"/></svg><strong>B Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#6B6B6B" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#6B6B6B" stroke="#D4D4D4" stroke-width="5" stroke-linejoin="round"/></svg><strong>B Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="5" stroke-linejoin="round"/></svg><strong>B High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#B0B0B0" stroke-width="3.2" stroke-linejoin="round"/></svg><strong>C Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#2A2A2A" stroke-width="6.5" stroke-linejoin="round"/></svg><strong>C Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="10.5" stroke-linejoin="round"/></svg><strong>C High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#166534" stroke-width="5" stroke-linejoin="round"/></svg><strong>D Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/></svg><strong>D Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/></svg><strong>D High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F9A8D4" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="5" stroke-linejoin="round"/></svg><strong>E Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#EC4899" stroke="#9D174D" stroke-width="5" stroke-linejoin="round"/></svg><strong>E Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#BE185D" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#BE185D" stroke="#FCE7F3" stroke-width="5" stroke-linejoin="round"/></svg><strong>E High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#16A34A" stroke-width="3.2" stroke-linejoin="round"/></svg><strong>F Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#D97706" stroke-width="6.5" stroke-linejoin="round"/></svg><strong>F Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#B91C1C" stroke-width="10.5" stroke-linejoin="round"/></svg><strong>F High</strong></div>
+
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#A3A3A3" stroke-width="4" stroke-linejoin="round"/></svg><strong>G Low</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#525252" stroke-width="5.5" stroke-linejoin="round"/><path d="M50 36 L64 50 L50 64 L36 50 Z" fill="none" stroke="#525252" stroke-width="4" stroke-linejoin="round"/></svg><strong>G Med</strong></div>
+    <div class="card tiny"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#141414"/></svg><strong>G High</strong></div>
+  </div>
+
+  <!-- ============================================================ dark / map -->
+  <h2>On dark, map green, and split (light | dark)</h2>
+  <p class="hint">
+    Same three families that usually survive both backgrounds: combined gray (C), traffic-light (D), nested (G).
+  </p>
+  <div class="row">
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#B0B0B0" stroke-width="3.2" stroke-linejoin="round"/></svg>
+      <strong>C Low</strong><span class="blurb">dark tile</span>
+    </div>
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#2A2A2A" stroke-width="6.5" stroke-linejoin="round"/></svg>
+      <strong>C Med</strong><span class="blurb">dark tile</span>
+    </div>
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="10.5" stroke-linejoin="round"/></svg>
+      <strong>C High</strong><span class="blurb">white rim holds it</span>
+    </div>
+
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#166534" stroke-width="5" stroke-linejoin="round"/></svg>
+      <strong>D Low</strong>
+    </div>
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/></svg>
+      <strong>D Med</strong>
+    </div>
+    <div class="card on-dark">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/></svg>
+      <strong>D High</strong>
+    </div>
+
+    <div class="card on-map">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#B0B0B0" stroke-width="3.2" stroke-linejoin="round"/></svg>
+      <strong>C Low on green</strong>
+    </div>
+    <div class="card on-map">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="10.5" stroke-linejoin="round"/></svg>
+      <strong>C High on green</strong>
+    </div>
+    <div class="card on-sat">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/></svg>
+      <strong>D High on sat</strong>
+    </div>
+
+    <div class="card split">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#A3A3A3" stroke-width="4" stroke-linejoin="round"/></svg>
+      <strong>G Low split</strong>
+    </div>
+    <div class="card split">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#525252" stroke-width="5.5" stroke-linejoin="round"/><path d="M50 36 L64 50 L50 64 L36 50 Z" fill="none" stroke="#525252" stroke-width="4" stroke-linejoin="round"/></svg>
+      <strong>G Med split</strong>
+    </div>
+    <div class="card split">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F7F7F7" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#141414"/></svg>
+      <strong>G High split</strong>
+    </div>
+  </div>
+
+  <h2>Legend strip mocks</h2>
+  <p class="hint" style="margin-bottom:6px">Combined gray (C) — light legend</p>
+  <div class="legend-strip">
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F4F4F4" stroke="#B0B0B0" stroke-width="3.2" stroke-linejoin="round"/></svg>
+      Low
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#737373" stroke="#2A2A2A" stroke-width="6.5" stroke-linejoin="round"/></svg>
+      Medium
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#141414" stroke="#F5F5F5" stroke-width="10.5" stroke-linejoin="round"/></svg>
+      High
+    </div>
+  </div>
+
+  <p class="hint" style="margin:16px 0 6px">Traffic-light (D) — dark legend</p>
+  <div class="legend-strip dark">
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#22C55E" stroke="#166534" stroke-width="5" stroke-linejoin="round"/></svg>
+      Low
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#F59E0B" stroke="#B45309" stroke-width="5" stroke-linejoin="round"/></svg>
+      Medium
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/><path d="M50 16 L84 50 L50 84 L16 50 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/></svg>
+      High
+    </div>
+  </div>
+</body>
+</html>

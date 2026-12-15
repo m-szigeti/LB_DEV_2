@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lebanon Vulnerability Mapping Tool</title>
+    
+    <!-- CSS styles -->
+    <script>
+        try {
+            if (localStorage.getItem('lb-theme') === 'dark') {
+                document.documentElement.classList.add('theme-dark');
+            }
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/theme_dark.css">
+    
+    <meta name="description" content="About the Lebanon vulnerability mapping tool and the development team">
+    
+    <!-- Additional styles for content pages -->
+    <style>
+        html, body {
+            height: auto !important;
+            overflow: auto !important;
+            overflow-x: hidden !important;
+        }
+
+        /* Ensure the content container allows scrolling */
+        .content-container {
+            min-height: 100vh;
+            overflow: visible;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Make sure the footer stays at the bottom */
+        footer {
+            margin-top: 40px;
+            position: relative;
+        }
+        .content-container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .content-section h2 {
+            color: #343a40;
+            border-bottom: 2px solid #6c757d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .team-members {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .team-member {
+            flex: 0 0 calc(33.333% - 30px);
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .team-member img {
+            width: 100%;
+            height: 200px;
+            object-fit: scale-down;
+            background: #e9ecef;
+        }
+
+        .team-member img.placeholder-avatar {
+            object-fit: cover;
+        }
+        
+        .team-member-info {
+            padding: 15px;
+        }
+        
+        .team-member h3 {
+            margin-top: 0;
+            color: #343a40;
+        }
+        
+        .team-member p {
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .team-member .placeholder-note {
+            font-size: 12px;
+            font-style: italic;
+            color: #868e96;
+        }
+        
+        @media (max-width: 992px) {
+            .team-member {
+                flex: 0 0 calc(50% - 20px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .team-member {
+                flex: 0 0 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar - Same as main page -->
+    <nav id="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-cluster-left">
+                <div class="navbar-logo navbar-logo-left">
+                    <img src="../assets/logo.1b5fa4604ab571b03ad2_white.png" alt="Tensions Monitoring System Lebanon" class="logo-image navbar-brand-logo">
+                </div>
+            </div>
+            <div class="navbar-center">
+                <h2 class="tool-title">Development tool Lebanon</h2>
+                <ul class="navbar-menu">
+                    <li><a href="../index.html" class="larger-nav-link">Map</a></li>
+                    <li><a href="about.html" class="larger-nav-link nav-link-current" aria-current="page">About Us</a></li>
+                    <li><a href="more.html" class="larger-nav-link">More Information</a></li>
+                </ul>
+            </div>
+            <div class="navbar-cluster-right">
+                <button type="button" class="theme-mode-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+                    <span class="theme-mode-label">Dark</span>
+                </button>
+                <div class="navbar-logo navbar-logo-right">
+                    <img src="../assets/undp_logo.png" alt="UNDP Logo" class="logo-image">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content container -->
+    <div class="content-container">
+        <div class="content-section">
+            <h1>About the Lebanon Vulnerability Mapping Tool</h1>
+            <p>
+                This development tool supports exploration of composite vulnerability indexes for Lebanon
+                across administrative resolutions (cadastre, district, and governorate). It brings together
+                theme layers such as displacement pressure, socioeconomic vulnerability, service stress,
+                climate and environmental risk, political vulnerability, and gender-based vulnerabilities,
+                alongside the Overall Vulnerability Index and related analysis workflows (AOI selection,
+                custom indexes, and data export).
+            </p>
+            <p>
+                The interface is intended for analysts, programme staff, and partners who need a clear
+                spatial view of where pressures concentrate and how different themes compare for the same units.
+            </p>
+        </div>
+        
+        <div class="content-section">
+            <h2>Our Mission</h2>
+            <p>
+                Our goal is to make multi-theme vulnerability data easier to inspect, compare, and communicate.
+                By pairing map-based visualization with transparent composite scoring and export options,
+                the tool aims to support evidence-informed targeting and dialogue among UNDP and partner teams
+                working on development and resilience in Lebanon.
+            </p>
+        </div>
+        
+        <div class="content-section">
+            <h2>Development team and Partners</h2>
+            <p>
+                Named contributors will be listed here as confirmations are finalized.
+                For now, only the lead developer is shown by name; other roles use placeholders.
+            </p>
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="../assets/Szigeti.jpg" alt="Martin Szigeti">
+                    <div class="team-member-info">
+                        <h3>M.Sc. Martin Szigeti</h3>
+                        <p><strong>GIS Specialist</strong></p>
+                        <p>Works for UNDP SDG AI Lab since 2020. Lead developer of the Lebanon vulnerability mapping tool.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img class="placeholder-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23dee2e6' width='400' height='400'/%3E%3Ccircle fill='%23adb5bd' cx='200' cy='150' r='70'/%3E%3Cellipse fill='%23adb5bd' cx='200' cy='340' rx='120' ry='90'/%3E%3Ctext x='200' y='385' text-anchor='middle' fill='%236c757d' font-family='Arial,sans-serif' font-size='22'%3EPhoto TBD%3C/text%3E%3C/svg%3E" alt="Placeholder portrait">
+                    <div class="team-member-info">
+                        <h3>Name TBD</h3>
+                        <p><strong>Role TBD</strong></p>
+                        <p class="placeholder-note">Country office / programme advisory role — details to be confirmed.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img class="placeholder-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23e9ecef' width='400' height='400'/%3E%3Ccircle fill='%23ced4da' cx='200' cy='150' r='70'/%3E%3Cellipse fill='%23ced4da' cx='200' cy='340' rx='120' ry='90'/%3E%3Ctext x='200' y='385' text-anchor='middle' fill='%236c757d' font-family='Arial,sans-serif' font-size='22'%3EPhoto TBD%3C/text%3E%3C/svg%3E" alt="Placeholder portrait">
+                    <div class="team-member-info">
+                        <h3>Name TBD</h3>
+                        <p><strong>Role TBD</strong></p>
+                        <p class="placeholder-note">Economics / policy advisory role — details to be confirmed.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img class="placeholder-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23dee2e6' width='400' height='400'/%3E%3Ccircle fill='%23adb5bd' cx='200' cy='150' r='70'/%3E%3Cellipse fill='%23adb5bd' cx='200' cy='340' rx='120' ry='90'/%3E%3Ctext x='200' y='385' text-anchor='middle' fill='%236c757d' font-family='Arial,sans-serif' font-size='22'%3EPhoto TBD%3C/text%3E%3C/svg%3E" alt="Placeholder portrait">
+                    <div class="team-member-info">
+                        <h3>Name TBD</h3>
+                        <p><strong>Role TBD</strong></p>
+                        <p class="placeholder-note">Data science / analytics role — details to be confirmed.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img class="placeholder-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23e9ecef' width='400' height='400'/%3E%3Ccircle fill='%23ced4da' cx='200' cy='150' r='70'/%3E%3Cellipse fill='%23ced4da' cx='200' cy='340' rx='120' ry='90'/%3E%3Ctext x='200' y='385' text-anchor='middle' fill='%236c757d' font-family='Arial,sans-serif' font-size='22'%3EPhoto TBD%3C/text%3E%3C/svg%3E" alt="Placeholder portrait">
+                    <div class="team-member-info">
+                        <h3>Name TBD</h3>
+                        <p><strong>Role TBD</strong></p>
+                        <p class="placeholder-note">Technical specialist role — details to be confirmed.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img class="placeholder-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect fill='%23dee2e6' width='400' height='400'/%3E%3Ccircle fill='%23adb5bd' cx='200' cy='150' r='70'/%3E%3Cellipse fill='%23adb5bd' cx='200' cy='340' rx='120' ry='90'/%3E%3Ctext x='200' y='385' text-anchor='middle' fill='%236c757d' font-family='Arial,sans-serif' font-size='22'%3EPhoto TBD%3C/text%3E%3C/svg%3E" alt="Placeholder portrait">
+                    <div class="team-member-info">
+                        <h3>Name TBD</h3>
+                        <p><strong>Role TBD</strong></p>
+                        <p class="placeholder-note">Coordination / programme management role — details to be confirmed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>Our Partners</h2>
+            <p>
+                The tool is developed in collaboration with UNDP entities and partners working on
+                data, AI, and development programming. Partner listings below are organizational;
+                individual named credits will be updated when confirmed.
+            </p>
+            <ul>
+                <li>United Nations Development Programme (UNDP)</li>
+                <li>Accelerator Lab Lebanon</li>
+                <li>Istanbul International Center for Private Sector in Development (ICPSD)</li>
+                <li>Bureau for Programme and Policy Support (BPPS)</li>
+                <li>Sustainable Finance Hub (SFH)</li>
+                <li>Sustainable Development Goals AI Lab (SDG AI Lab)</li>
+                <li>National and local data partners in Lebanon (as applicable)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Simple footer -->
+    <footer style="background-color: #343a40; color: white; text-align: center; padding: 20px; margin-top: 40px;">
+        <p>© 2026 Lebanon Vulnerability Mapping Tool | All Rights Reserved</p>
+    </footer>
+    <script type="module" src="../js/theme_mode.js"></script>
+</body>
+</html>
