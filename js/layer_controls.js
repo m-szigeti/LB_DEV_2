@@ -1219,22 +1219,13 @@ const SERVICE_SUBINDICATOR_OPTIONS_DISTRICT = [
     { value: 'Water availability and accessibility', label: 'Water availability and accessibility' },
     { value: 'Services as a tension driver', label: 'Services as a tension driver' },
     { value: 'Solid waste pressure (displacement)', label: 'Solid waste pressure (kg)' },
-    { value: 'Incidents around civil defence', label: 'Incidents around civil defence' },
-    { value: 'Incidents around education', label: 'Incidents around education' },
+    { value: 'Quality of education', label: 'Quality of education' },
+    { value: 'Quality of healthcare services', label: 'Quality of healthcare services' },
     { value: 'Incidents around electricity', label: 'Incidents around electricity' },
     { value: 'Incidents around generator', label: 'Incidents around generator' },
     { value: 'Incidents around health', label: 'Incidents around health' },
-    { value: 'Quality of education', label: 'Quality of education' },
-    { value: 'Quality of healthcare services', label: 'Quality of healthcare services' },
-    // GOV joined files use lowercase keys for some indicators
-    { value: 'incidents around civil defence', label: 'Incidents around civil defence' },
-    { value: 'incidents around education', label: 'Incidents around education' },
-    { value: 'incidents around electricity', label: 'Incidents around electricity' },
-    { value: 'incidents around generator', label: 'Incidents around generator' },
-    { value: 'incidents around health', label: 'Incidents around health' },
-    { value: 'quality of education', label: 'Quality of education' },
-    { value: 'quality of healthcare services', label: 'Quality of healthcare services' },
-    { value: 'quality of waste removal', label: 'Quality of waste removal' }
+    { value: 'Incidents around education', label: 'Incidents around education' },
+    { value: 'Incidents around civil defence', label: 'Incidents around civil defence' }
 ];
 
 const SERVICE_SUBINDICATOR_OPTIONS_GOVERNORATE = SERVICE_SUBINDICATOR_OPTIONS_DISTRICT;
@@ -1329,17 +1320,6 @@ const SV_SUBINDICATOR_LAYER_IDS = new Set([
 ]);
 
 const THEME_SUBINDICATOR_LAYER_IDS = ['svClimateLayer', 'svPoliticalLayer', 'svGenderLayer'];
-
-function mergeSubindicatorOptionLists(primary, secondary) {
-    const seen = new Set();
-    const merged = [];
-    for (const opt of [...primary, ...secondary]) {
-        if (!opt?.value || seen.has(opt.value)) continue;
-        seen.add(opt.value);
-        merged.push(opt);
-    }
-    return merged;
-}
 
 function getSheetMatchedSubindicatorOptions(layerId) {
     const definitions = getIndicatorDefinitionsForLayer(layerId);
@@ -1569,15 +1549,7 @@ function getServiceFieldLabel(fieldKey) {
         'Incidents around generator': 'Incidents around generator',
         'Incidents around health': 'Incidents around health',
         'Quality of education': 'Quality of education',
-        'Quality of healthcare services': 'Quality of healthcare services',
-        'incidents around civil defence': 'Incidents around civil defence',
-        'incidents around education': 'Incidents around education',
-        'incidents around electricity': 'Incidents around electricity',
-        'incidents around generator': 'Incidents around generator',
-        'incidents around health': 'Incidents around health',
-        'quality of education': 'Quality of education',
-        'quality of healthcare services': 'Quality of healthcare services',
-        'quality of waste removal': 'Quality of waste removal'
+        'Quality of healthcare services': 'Quality of healthcare services'
     };
     return legacyLabels[fieldKey] || fieldKey;
 }
@@ -1586,11 +1558,28 @@ function supportsServiceSubindicators(resolution = getActiveAdminResolution()) {
     return resolution === 'district' || resolution === 'governorate' || resolution === 'cadastre';
 }
 
+function orderServiceOptionsByKnownFields(fromLayer, preferred) {
+    const byValue = new Map(fromLayer.map(opt => [opt.value, opt]));
+    const ordered = [];
+    const seen = new Set();
+    for (const pref of preferred) {
+        const opt = byValue.get(pref.value);
+        if (!opt || seen.has(opt.value)) continue;
+        seen.add(opt.value);
+        ordered.push({ value: opt.value, label: pref.label || opt.label });
+    }
+    for (const opt of fromLayer) {
+        if (seen.has(opt.value)) continue;
+        ordered.push(opt);
+    }
+    return ordered;
+}
+
 function getServiceSubindicatorOptions(resolution = getActiveAdminResolution()) {
     if (!supportsServiceSubindicators(resolution)) return [];
     const config = layerConfig.svAdmin4Layer;
     const compositeAttr = config?.svAttribute || SERVICE_SCORE_FIELD;
-    const fallback =
+    const preferred =
         resolution === 'governorate'
             ? SERVICE_SUBINDICATOR_OPTIONS_GOVERNORATE
             : SERVICE_SUBINDICATOR_OPTIONS_DISTRICT;
@@ -1600,10 +1589,8 @@ function getServiceSubindicatorOptions(resolution = getActiveAdminResolution()) 
         SERVICE_ID_FIELDS,
         key => getServiceFieldLabel(key)
     );
-    if (fromLayer.length) {
-        return mergeSubindicatorOptionLists(fromLayer, fallback);
-    }
-    return fallback;
+    if (!fromLayer.length) return [];
+    return orderServiceOptionsByKnownFields(fromLayer, preferred);
 }
 
 function populateEconomicSubindicatorSelect(resolution = getActiveAdminResolution()) {

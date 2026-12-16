@@ -87,21 +87,13 @@ export const CUSTOM_OVERALL_THEMES = [
             { field: 'Water availability and accessibility', label: 'Water availability and accessibility' },
             { field: 'Services as a tension driver', label: 'Services as a tension driver' },
             { field: 'Solid waste pressure (displacement)', label: 'Solid waste pressure (kg)' },
-            { field: 'Incidents around civil defence', label: 'Incidents around civil defence' },
-            { field: 'Incidents around education', label: 'Incidents around education' },
+            { field: 'Quality of education', label: 'Quality of education' },
+            { field: 'Quality of healthcare services', label: 'Quality of healthcare services' },
             { field: 'Incidents around electricity', label: 'Incidents around electricity' },
             { field: 'Incidents around generator', label: 'Incidents around generator' },
             { field: 'Incidents around health', label: 'Incidents around health' },
-            { field: 'Quality of education', label: 'Quality of education' },
-            { field: 'Quality of healthcare services', label: 'Quality of healthcare services' },
-            { field: 'incidents around civil defence', label: 'Incidents around civil defence' },
-            { field: 'incidents around education', label: 'Incidents around education' },
-            { field: 'incidents around electricity', label: 'Incidents around electricity' },
-            { field: 'incidents around generator', label: 'Incidents around generator' },
-            { field: 'incidents around health', label: 'Incidents around health' },
-            { field: 'quality of education', label: 'Quality of education' },
-            { field: 'quality of healthcare services', label: 'Quality of healthcare services' },
-            { field: 'quality of waste removal', label: 'Quality of waste removal' }
+            { field: 'Incidents around education', label: 'Incidents around education' },
+            { field: 'Incidents around civil defence', label: 'Incidents around civil defence' }
         ]
     },
     {
