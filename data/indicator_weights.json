@@ -205,14 +205,14 @@
           "inverted": false
         },
         {
-          "field": "Very Hot Days (Tmax > 35°C)",
-          "label": "Very Hot Days (Tmax > 35°C)",
+          "field": "Very Hot Days (Tmax > 35\u00b0C)",
+          "label": "Very Hot Days (Tmax > 35\u00b0C)",
           "defaultWeight": 0.108573,
           "inverted": false
         },
         {
-          "field": "Hot days (Tmax > 30°C)",
-          "label": "Hot days (Tmax > 30°C)",
+          "field": "Hot days (Tmax > 30\u00b0C)",
+          "label": "Hot days (Tmax > 30\u00b0C)",
           "defaultWeight": 0.14205,
           "inverted": false
         },
@@ -258,6 +258,24 @@
           "field": "Municipal elections turnout",
           "label": "Abstantion municipal elections turnout",
           "defaultWeight": 0.0996,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in ISF",
+          "label": "Distrust in ISF",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in LAF",
+          "label": "Distrust in LAF",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in municipal authorities",
+          "label": "Distrust in municipal authorities",
+          "defaultWeight": 0.0,
           "inverted": false
         },
         {
@@ -583,14 +601,14 @@
           "inverted": false
         },
         {
-          "field": "Very Hot Days (Tmax > 35°C)",
-          "label": "Very Hot Days (Tmax > 35°C)",
+          "field": "Very Hot Days (Tmax > 35\u00b0C)",
+          "label": "Very Hot Days (Tmax > 35\u00b0C)",
           "defaultWeight": 0.108573,
           "inverted": false
         },
         {
-          "field": "Hot days (Tmax > 30°C)",
-          "label": "Hot days (Tmax > 30°C)",
+          "field": "Hot days (Tmax > 30\u00b0C)",
+          "label": "Hot days (Tmax > 30\u00b0C)",
           "defaultWeight": 0.14205,
           "inverted": false
         },
@@ -636,6 +654,24 @@
           "field": "Municipal elections turnout",
           "label": "Abstantion municipal elections turnout",
           "defaultWeight": 0.130306,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in ISF",
+          "label": "Distrust in ISF",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in LAF",
+          "label": "Distrust in LAF",
+          "defaultWeight": 0.0,
+          "inverted": false
+        },
+        {
+          "field": "Distrust in municipal authorities",
+          "label": "Distrust in municipal authorities",
+          "defaultWeight": 0.0,
           "inverted": false
         },
         {
@@ -1003,14 +1039,14 @@
           "inverted": false
         },
         {
-          "field": "Very Hot Days (Tmax > 35°C)",
-          "label": "Very Hot Days (Tmax > 35°C)",
+          "field": "Very Hot Days (Tmax > 35\u00b0C)",
+          "label": "Very Hot Days (Tmax > 35\u00b0C)",
           "defaultWeight": 0.138256,
           "inverted": false
         },
         {
-          "field": "Hot days (Tmax > 30°C)",
-          "label": "Hot days (Tmax > 30°C)",
+          "field": "Hot days (Tmax > 30\u00b0C)",
+          "label": "Hot days (Tmax > 30\u00b0C)",
           "defaultWeight": 0.086643,
           "inverted": false
         },

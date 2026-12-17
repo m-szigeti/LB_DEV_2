@@ -91,8 +91,32 @@ export const INDICATOR_DEFINITIONS_BY_LAYER = {
     {
       "code": "PV16",
       "indicator": "Number of state Citizen Incidents",
-      "definition": "Number of incidents under the state-citizen typology",
+      "definition": "How often do state-citizen tensions break out into incidents of confrontation?",
       "typeQuestion": "How often do state-citizen tensions break out into incidents of confrontation?",
+      "themeName": "Political Vulnerability",
+      "themeNumber": 7
+    },
+    {
+      "code": "PV17",
+      "indicator": "Distrust in ISF",
+      "definition": "How much % of the population exhibits negative attitudes towards ISF?",
+      "typeQuestion": "How much % of the population exhibits negative attitudes towards ISF?",
+      "themeName": "Political Vulnerability",
+      "themeNumber": 7
+    },
+    {
+      "code": "PV18",
+      "indicator": "Distrust in LAF",
+      "definition": "How much % of the population exhibits negative attitudes towards LAF?",
+      "typeQuestion": "How much % of the population exhibits negative attitudes towards LAF?",
+      "themeName": "Political Vulnerability",
+      "themeNumber": 7
+    },
+    {
+      "code": "PV19",
+      "indicator": "Distrust in municipal authorities",
+      "definition": "How much % of the population exhibits negative attitudes towards municipal authorities?",
+      "typeQuestion": "How much % of the population exhibits negative attitudes towards municipal authorities?",
       "themeName": "Political Vulnerability",
       "themeNumber": 7
     }

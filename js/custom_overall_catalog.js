@@ -130,6 +130,9 @@ export const CUSTOM_OVERALL_THEMES = [
             { field: 'Trust in the court system', label: 'Distrust in the court system' },
             { field: 'Trust in security forces', label: 'Distrust in security forces' },
             { field: 'Municipal council entrenchment', label: 'Municipal council entrenchment' },
+            { field: 'Distrust in ISF', label: 'Distrust in ISF' },
+            { field: 'Distrust in LAF', label: 'Distrust in LAF' },
+            { field: 'Distrust in municipal authorities', label: 'Distrust in municipal authorities' },
             { field: 'State Citizen Incidents ', label: 'Number of state Citizen Incidents' },
             { field: 'Demographic Factor', label: 'Demographic Shock Factor' }
         ]
