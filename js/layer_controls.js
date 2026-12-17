@@ -698,7 +698,7 @@ function enforceColorOnlySingleLayer(map, layers, removeLegendEntry) {
     const keep = currentSVLayer || Array.from(activeSVLayers).at(-1);
     const toRemove = Array.from(activeSVLayers).filter(id => id !== keep);
 
-    toRemove.forEach(layerId => {
+    toRemove.filter(id => id !== DISPLACEMENT_LAYER_ID).forEach(layerId => {
         const config = layerConfig[layerId];
         const layer = layers.vector[layerId];
         if (layer) {
@@ -757,7 +757,7 @@ async function isolateSvLayer(layerId, map, layers, removeLegendEntry) {
 
     // Turn off every other SV layer first so exclusivity stays clean.
     SV_LAYER_IDS.forEach(id => {
-        if (id === layerId) return;
+        if (id === layerId || id === DISPLACEMENT_LAYER_ID) return;
         const checkbox = document.getElementById(id);
         if (!checkbox?.checked) return;
         checkbox.checked = false;
@@ -802,9 +802,12 @@ function uncheckSVLayerToggles(layerIds) {
     });
 }
 
+const DISPLACEMENT_LAYER_ID = 'svAdmin1Layer';
+
 function applySVLayerExclusivity(selectedLayerId) {
+    if (selectedLayerId === DISPLACEMENT_LAYER_ID) return;
     if (isColorOnlyMode()) {
-        const allOthers = SV_LAYER_IDS.filter(id => id !== selectedLayerId);
+        const allOthers = SV_LAYER_IDS.filter(id => id !== selectedLayerId && id !== DISPLACEMENT_LAYER_ID);
         uncheckSVLayerToggles(allOthers);
         return;
     }
@@ -3163,7 +3166,7 @@ async function refreshSVLayerForDisplay(layerId, map, layers, addLegendEntry) {
     const layer = layers.vector[layerId];
     if (!config || !layer || !activeSVLayers.has(layerId)) return;
 
-    const singleColorMode = isColorOnlyMode();
+    const singleColorMode = isColorOnlyMode() && layerId !== DISPLACEMENT_LAYER_ID;
     if (singleColorMode) {
         applySVColorOnlyChoropleth(layerId, map, layers, addLegendEntry);
         const afterStartedAt = performance.now();
@@ -4128,13 +4131,15 @@ function setupSVRadioControls(map, layers, colorScales, addLegendEntry, removeLe
                 // Color mode stays on the layer it was turned on for. Choosing a
                 // different layer drops color mode so that layer loads in its
                 // default style (circles, stripes, symbols, glow, or fill).
+                // Displacement stays in its circle form and does not enter color mode.
                 const leaveColorForNewLayer =
+                    layerId !== DISPLACEMENT_LAYER_ID &&
                     event.isTrusted &&
                     isColorOnlyMode() &&
                     getIsolatedLayerId() !== layerId;
                 applySVLayerExclusivity(layerId);
                 currentSVLayer = layerId;
-                if (isColorOnlyMode() && !leaveColorForNewLayer) {
+                if (isColorOnlyMode() && !leaveColorForNewLayer && layerId !== DISPLACEMENT_LAYER_ID) {
                     setIsolatedLayerId(layerId);
                 }
                 if (leaveColorForNewLayer) {
@@ -4148,7 +4153,7 @@ function setupSVRadioControls(map, layers, colorScales, addLegendEntry, removeLe
                 }
                 activeSVLayers.add(layerId);
                 currentSVLayer = layerId;
-                if (isColorOnlyMode()) {
+                if (isColorOnlyMode() && layerId !== DISPLACEMENT_LAYER_ID) {
                     setIsolatedLayerId(layerId);
                 }
             } else {
@@ -4546,15 +4551,21 @@ async function applySVResolution(resolution, map, layers, colorScales, addLegend
     let layersToRestore = reconcileSVLayerSelection(selectedLayersStillAvailable);
 
     if (isColorOnlyMode()) {
+        const keepDisplacement = layersToRestore.includes(DISPLACEMENT_LAYER_ID);
         const isolated = getIsolatedLayerId();
         if (isolated && layersToRestore.includes(isolated)) {
             layersToRestore = [isolated];
         } else if (layersToRestore.length > 0) {
-            const fallback = layersToRestore[layersToRestore.length - 1];
+            const fallback = layersToRestore.filter(id => id !== DISPLACEMENT_LAYER_ID).at(-1) || layersToRestore.at(-1);
             layersToRestore = [fallback];
-            setIsolatedLayerId(fallback);
+            if (fallback !== DISPLACEMENT_LAYER_ID) {
+                setIsolatedLayerId(fallback);
+            }
         } else {
             await setColorOnlyMode(false);
+        }
+        if (keepDisplacement && !layersToRestore.includes(DISPLACEMENT_LAYER_ID)) {
+            layersToRestore.push(DISPLACEMENT_LAYER_ID);
         }
     }
 
@@ -4869,7 +4880,7 @@ async function loadSVLayer(layerId, map, layers, colorScales, addLegendEntry, re
         if (toggle && !toggle.checked) return;
         activeSVLayers.add(layerId);
         currentSVLayer = layerId;
-        if (isColorOnlyMode()) {
+        if (isColorOnlyMode() && layerId !== DISPLACEMENT_LAYER_ID) {
             // Do not mount glow/circles/icons first — color mode uses a dedicated fill.
             if (map.hasLayer(layers.vector[layerId])) map.removeLayer(layers.vector[layerId]);
             const loaded = layers.vector[layerId];

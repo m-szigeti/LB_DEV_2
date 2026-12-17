@@ -179,21 +179,6 @@
                 </div>
             </details>
             <div class="sv-layer-toggle-row">
-                <input type="checkbox" id="svAdmin1Layer" class="sv-layer-toggle-input" name="svLayer" value="admin1">
-                <label class="sv-layer-toggle-btn" for="svAdmin1Layer">
-                    <span class="sv-layer-toggle-text">Displacement Pressure</span>
-                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
-                </label>
-            <button type="button" class="sv-isolate-btn" data-isolate-layer="svAdmin1Layer" aria-pressed="false" title="Show this layer alone as a plain color choropleth">Color</button></div>
-            <div id="svDisplacementSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap" data-subindicator-layer="svAdmin1Layer" hidden>
-                <div class="sv-subindicators-header">
-                    <span class="sv-subindicators-title">Sub-indicators</span>
-                    <span class="sv-subindicators-badge">Single select</span>
-                </div>
-                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the composite score.</p>
-                <div class="sv-subindicator-chips" role="group" aria-label="Displacement Pressure sub-indicators"></div>
-            </div>
-            <div class="sv-layer-toggle-row">
                 <input type="checkbox" id="svAdmin2Layer" class="sv-layer-toggle-input" name="svLayer" value="admin2">
                 <label class="sv-layer-toggle-btn" for="svAdmin2Layer">
                     <span class="sv-layer-toggle-text">Socioeconomic Vulnerability</span>
@@ -382,6 +367,21 @@
                 <div class="dropdown-container">
                     <div class="sv-composite-index-panel sv-stressors-panel">
                         <div class="sv-radio-group sv-composite-layers sv-composite-pillars sv-stressor-layers">
+                            <div class="sv-layer-toggle-row">
+                                <input type="checkbox" id="svAdmin1Layer" class="sv-layer-toggle-input" name="svLayer" value="admin1">
+                                <label class="sv-layer-toggle-btn" for="svAdmin1Layer">
+                                    <span class="sv-layer-toggle-text">Displacement Pressure</span>
+                                    <span class="sv-layer-toggle-check" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div id="svDisplacementSubindicatorsWrap" class="sv-subindicators-panel sv-peace-subindicators-wrap sv-stressor-subindicators-wrap" data-subindicator-layer="svAdmin1Layer" hidden>
+                                <div class="sv-subindicators-header">
+                                    <span class="sv-subindicators-title">Sub-indicators</span>
+                                    <span class="sv-subindicators-badge">Single select</span>
+                                </div>
+                                <p class="sv-subindicators-hint">Select one sub-indicator, or none to show the displacement score.</p>
+                                <div class="sv-subindicator-chips" role="group" aria-label="Displacement Pressure sub-indicators"></div>
+                            </div>
                             <div class="sv-layer-toggle-row">
                                 <input type="checkbox" id="roadStatusLayer" class="sv-layer-toggle-input">
                                 <label class="sv-layer-toggle-btn" for="roadStatusLayer">
