@@ -94,6 +94,12 @@ function bindPanelControls() {
             void recalculateOverallFromSession();
             return;
         }
+        if (target.closest('.composite-sandbox-reset-btn')) {
+            const panel = target.closest('[data-sandbox-layer]');
+            const layerId = panel?.dataset?.sandboxLayer;
+            if (layerId) void resetLayerWeights(layerId);
+            return;
+        }
         if (target.closest('#compositeSandboxBannerExportBtn')) {
             void exportWeightedMap();
             return;
@@ -122,6 +128,7 @@ function bindPanelControls() {
         const themeConfig = getThemeConfig(layerId, resolution, weightsConfig);
         if (!themeConfig) return;
         setSliderValues(resolution, layerId, collectSliderValues(panel, themeConfig));
+        updatePanelButtons(panel, themeConfig, resolution);
         window.currentInfoPanel?.renderSandboxChanges?.();
     });
 }
@@ -133,7 +140,6 @@ function getPanelForLayer(layerId) {
 export async function syncCompositeSandboxPanel(layerId = null, resolution = null) {
     await ensureWeightsConfig().catch(() => null);
 
-    const banner = document.getElementById('compositeSandboxBanner');
     const computingOverlay = document.getElementById('compositeSandboxComputingOverlay');
     const res = resolution || context?.getActiveResolution?.() || 'district';
     const currentLayer = layerId || context?.getCurrentCompositeLayerId?.() || null;
@@ -160,7 +166,7 @@ export async function syncCompositeSandboxPanel(layerId = null, resolution = nul
                 return;
             }
             renderSliderRows(panel, themeConfig, res);
-            updatePanelButtons(panel);
+            updatePanelButtons(panel, themeConfig, res);
         }
     });
 
@@ -171,7 +177,6 @@ export async function syncCompositeSandboxPanel(layerId = null, resolution = nul
         toggleBtn.disabled = computing;
     }
 
-    if (banner) banner.hidden = !inSandbox;
     if (computingOverlay) computingOverlay.hidden = !computing;
 
     syncSandboxBodyClasses();
@@ -179,7 +184,7 @@ export async function syncCompositeSandboxPanel(layerId = null, resolution = nul
     window.currentInfoPanel?.renderSandboxChanges?.();
 }
 
-function updatePanelButtons(panel) {
+function updatePanelButtons(panel, themeConfig = null, resolution = null) {
     const computing = isSandboxComputing();
     panel.querySelectorAll('.composite-sandbox-create-btn, .composite-sandbox-apply-overall-btn').forEach(button => {
         button.hidden = false;
@@ -188,25 +193,35 @@ function updatePanelButtons(panel) {
     panel.querySelectorAll('.composite-sandbox-slider').forEach(input => {
         input.disabled = computing;
     });
+    const resetBtn = panel.querySelector('.composite-sandbox-reset-btn');
+    if (resetBtn) {
+        const modified = Boolean(themeConfig) && panelIsModified(panel, themeConfig, resolution);
+        resetBtn.hidden = !modified;
+        resetBtn.disabled = computing;
+    }
+}
+
+function panelIsModified(panel, themeConfig, resolution) {
+    const saved = resolution ? getSliderValues(resolution, panel.dataset.sandboxLayer) : null;
+    const values = panel.querySelector('.composite-sandbox-slider')
+        ? collectSliderValues(panel, themeConfig)
+        : (saved || themeConfig.indicators.map(indicator => indicator.defaultWeight));
+    return !slidersMatchDefaults(values, themeConfig.indicators);
 }
 
 function updateCompareControls() {
     const sandbox = isSandboxActive();
+    const computing = isSandboxComputing();
     const resolution = context?.getActiveResolution?.() || getSandboxResolution();
     const session = getSession(resolution);
-
-    const compareBanner = document.getElementById('compositeSandboxCompareBanner');
-    if (compareBanner) compareBanner.hidden = true;
-    const displayBanner = document.getElementById('compositeSandboxDisplayBanner');
-    if (displayBanner) {
-        displayBanner.hidden = true;
-        displayBanner.setAttribute('aria-hidden', 'true');
-    }
+    const hasCustom = Boolean(session.overall) || Object.keys(session.themes).length > 0;
 
     const bannerText = document.getElementById('compositeSandboxBannerText');
-    if (bannerText && sandbox) {
+    if (bannerText) {
         const colorNote = isColorOnlyMode() ? 'color only' : 'patterns and icons';
-        if (session.overall) {
+        if (!sandbox) {
+            bannerText.textContent = 'Sandbox is off. The map is showing official scores. Weight edits stay available for this session.';
+        } else if (session.overall) {
             bannerText.textContent =
                 `Sandbox on — customized overall from your theme weights (${colorNote}). Turn Sandbox off to see the official index.`;
         } else if (Object.keys(session.themes).length) {
@@ -217,6 +232,38 @@ function updateCompareControls() {
                 'Sandbox on — adjust weights, then Apply & recalculate overall vul. The official map stays in place until then.';
         }
     }
+
+    const exportBtn = document.getElementById('compositeSandboxBannerExportBtn');
+    const deleteBtn = document.getElementById('compositeSandboxBannerDeleteBtn');
+    if (exportBtn) exportBtn.disabled = computing || !hasCustom;
+    if (deleteBtn) deleteBtn.disabled = computing || !hasCustom;
+}
+
+async function resetLayerWeights(layerId) {
+    if (!context || isSandboxComputing() || !weightsConfig || !layerId) return;
+    const resolution = context.getActiveResolution?.() || getSandboxResolution();
+    const themeConfig = getThemeConfig(layerId, resolution, weightsConfig);
+    const panel = getPanelForLayer(layerId);
+    if (!themeConfig || !panel || !panelIsModified(panel, themeConfig, resolution)) return;
+
+    const defaults = themeConfig.indicators.map(indicator => indicator.defaultWeight);
+    setSliderValues(resolution, layerId, defaults);
+    const host = panel.querySelector('.composite-sandbox-sliders');
+    if (host) delete host.dataset.signature;
+    renderSliderRows(panel, themeConfig, resolution);
+
+    clearCustomCompositeFromGeoJson(context.getLayerGeoJson?.(layerId));
+    if (layerId === 'svOverallTensionLayer') {
+        if (getSession(resolution).overall?.method === 'sliders') {
+            setOverallScoreEntry(resolution, null);
+        }
+    } else {
+        clearThemeScoreEntry(resolution, layerId);
+    }
+
+    updatePanelButtons(panel, themeConfig, resolution);
+    await context.refreshSandboxLayer?.(layerId);
+    syncCompositeSandboxPanel(context.getCurrentCompositeLayerId?.(), resolution);
 }
 
 function renderSliderRows(panel, themeConfig, resolution) {
@@ -1059,15 +1106,24 @@ function changedWeightRows(indicators, values) {
     return rows;
 }
 
+function weightChangeTone(delta) {
+    if (Math.abs(delta) < 0.05) return 'is-moderate';
+    return delta > 0 ? 'is-up' : 'is-down';
+}
+
 function weightChangeTable(rows) {
-    const body = rows.map(row => `
-        <tr>
+    const body = rows.map(row => {
+        const delta = row.current - row.official;
+        const tone = weightChangeTone(delta);
+        return `
+        <tr class="${tone}">
             <td>${escapeHtml(row.label)}</td>
             <td>${row.official.toFixed(3)}</td>
             <td>${row.current.toFixed(3)}</td>
-            <td>${row.current - row.official > 0 ? '+' : ''}${(row.current - row.official).toFixed(3)}</td>
+            <td class="sandbox-change-delta">${delta > 0 ? '+' : ''}${delta.toFixed(3)}</td>
         </tr>
-    `).join('');
+    `;
+    }).join('');
     return `
         <table class="sandbox-change-table">
             <thead>
@@ -1128,16 +1184,9 @@ function getSandboxWeightChangeReport() {
         }
     }
 
-    const status = isSandboxViewOn()
-        ? `Sandbox is on for ${resolution}. The map is showing the customized scores.`
-        : `Sandbox is off for ${resolution}. The map is showing official scores. Edits stay available for this session.`;
-
     if (!sections.length) {
         return {
-            html: `
-                <p class="sandbox-changes-status">${escapeHtml(status)}</p>
-                <p class="sandbox-changes-empty">No weights have been changed for this resolution. Open a layer’s Weights panel and move a slider.</p>
-            `
+            html: '<p class="sandbox-changes-empty">No weights have been changed for this resolution. Open a layer’s Weights panel and move a slider.</p>'
         };
     }
 
@@ -1149,9 +1198,7 @@ function getSandboxWeightChangeReport() {
         </section>
     `).join('');
 
-    return {
-        html: `<p class="sandbox-changes-status">${escapeHtml(status)}</p>${body}`
-    };
+    return { html: body };
 }
 
 window.getSandboxWeightChangeReport = getSandboxWeightChangeReport;

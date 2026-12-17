@@ -230,6 +230,19 @@ export class InfoPanel {
                         <div id="sandbox-changes-list" class="sandbox-changes-list">
                             <p class="sandbox-changes-empty">No weight changes yet.</p>
                         </div>
+                        <div class="sandbox-panel-footer">
+                            <p id="compositeSandboxBannerText" class="sandbox-panel-footer-text">
+                                Sandbox is off. Adjust weights, then Apply &amp; recalculate overall vul.
+                            </p>
+                            <div class="sandbox-panel-footer-actions">
+                                <button type="button" id="compositeSandboxBannerExportBtn" class="composite-sandbox-btn" title="Saves GeoJSON and a weights CSV into exports/custom_weighted">
+                                    Export to folder
+                                </button>
+                                <button type="button" id="compositeSandboxBannerDeleteBtn" class="composite-sandbox-btn">
+                                    Delete weighted map
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>

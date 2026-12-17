@@ -111,10 +111,22 @@
     gap: 6px;
 }
 
-.composite-sandbox-apply-overall-btn {
+.composite-sandbox-apply-overall-btn,
+.composite-sandbox-reset-btn {
     white-space: normal;
     text-align: left;
     line-height: 1.3;
+}
+
+.composite-sandbox-reset-btn {
+    background: #fff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.composite-sandbox-reset-btn:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #9ca3af;
 }
 
 .composite-sandbox-compare-wrap {

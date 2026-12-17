@@ -799,8 +799,34 @@ html.theme-dark .sandbox-change-table td {
 }
 
 html.theme-dark .sandbox-changes-empty,
-html.theme-dark .sandbox-change-table th {
+html.theme-dark .sandbox-change-table th,
+html.theme-dark .sandbox-panel-footer-text {
     color: #94a3b8;
+}
+
+html.theme-dark .sandbox-panel-footer {
+    border-top-color: #1f3e5a;
+}
+
+html.theme-dark .sandbox-panel-footer .composite-sandbox-btn {
+    background: #122033;
+    color: #e8eef4;
+    border-color: #1f3e5a;
+}
+
+html.theme-dark .sandbox-change-table tr.is-up .sandbox-change-delta {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+html.theme-dark .sandbox-change-table tr.is-moderate .sandbox-change-delta {
+    background: #7c2d12;
+    color: #fed7aa;
+}
+
+html.theme-dark .sandbox-change-table tr.is-down .sandbox-change-delta {
+    background: #7f1d1d;
+    color: #fecaca;
 }
 
 html.theme-dark .ask-ai-textarea,

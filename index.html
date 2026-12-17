@@ -143,7 +143,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -176,7 +177,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -204,7 +206,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -237,7 +240,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -265,7 +269,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -293,7 +298,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -321,7 +327,8 @@
                     <div class="composite-sandbox-sliders"></div>
                     <div class="composite-sandbox-actions">
                         <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-create-btn">Create</button>
-                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-secondary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-btn-primary composite-sandbox-apply-overall-btn">Apply &amp; recalculate overall vul.</button>
+                        <button type="button" class="composite-sandbox-btn composite-sandbox-reset-btn" hidden>Reset weights</button>
                     </div>
                 </div>
             </details>
@@ -760,27 +767,6 @@
 
             <!-- Map container left -->
             <div id="map"></div>
-
-            <div id="compositeSandboxBanner" class="composite-sandbox-banner" hidden>
-                <span id="compositeSandboxBannerText" class="composite-sandbox-banner-text">
-                    Sandbox - viewing After (experimental weighted composite).
-                </span>
-                <div id="compositeSandboxCompareBanner" class="composite-sandbox-compare-wrap composite-sandbox-compare-wrap-banner" hidden>
-                    <div class="composite-sandbox-compare-toggle" role="group" aria-label="Compare before and after composite scores">
-                        <button type="button" class="composite-sandbox-compare-btn" data-view="before" aria-pressed="false">Before</button>
-                        <button type="button" class="composite-sandbox-compare-btn is-active" data-view="after" aria-pressed="true">After</button>
-                    </div>
-                </div>
-                <div id="compositeSandboxDisplayBanner" class="composite-sandbox-compare-wrap composite-sandbox-compare-wrap-banner" hidden aria-hidden="true" style="display: none !important;">
-                    <!-- Display mode: Show Color only lives in Advanced Options; Color is per layer. -->
-                </div>
-                <button type="button" id="compositeSandboxBannerExportBtn" class="composite-sandbox-btn composite-sandbox-btn-secondary" title="Saves GeoJSON + weights CSV into exports/custom_weighted (uses local export helper on port 8765)">
-                    Export to folder
-                </button>
-                <button type="button" id="compositeSandboxBannerDeleteBtn" class="composite-sandbox-btn composite-sandbox-btn-danger">
-                    Delete weighted map
-                </button>
-            </div>
 
             <div id="compositeSandboxComputingOverlay" class="composite-sandbox-computing-overlay" hidden>
                 <div class="composite-sandbox-computing-card">
