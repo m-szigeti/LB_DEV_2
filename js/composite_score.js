@@ -66,6 +66,8 @@ export function median(values) {
 
 /**
  * Map slider weights (0–1) to normalized weights summing to 1.
+ * Still used when a score is created. Live slider editing uses
+ * redistributeSlidersToUnitSum instead, so this is usually a no-op.
  */
 export function slidersToWeights(sliderValues) {
     const raw = sliderValues.map(s => Math.max(0, Number(s) || 0));
@@ -75,6 +77,52 @@ export function slidersToWeights(sliderValues) {
         return raw.map(() => equal);
     }
     return raw.map(v => v / total);
+}
+
+/**
+ * Keep slider positions on a unit sum. Raising one slider shrinks the others
+ * in proportion to their current values. A slider at 1 sets the rest to 0.
+ * Values are rounded to 0.001 so the numbers on the controls add up to 1.
+ */
+export function redistributeSlidersToUnitSum(values, changedIndex, nextValue) {
+    const count = values.length;
+    if (!count) return [];
+    if (count === 1) return [1];
+
+    const index = Math.min(count - 1, Math.max(0, changedIndex));
+    const next = Math.min(1, Math.max(0, Number(nextValue) || 0));
+    const current = values.map(value => Math.max(0, Number(value) || 0));
+    const otherSum = current.reduce((sum, value, itemIndex) => (
+        itemIndex === index ? sum : sum + value
+    ), 0);
+    const remaining = 1 - next;
+
+    let raw;
+    if (remaining <= 0) {
+        raw = current.map((_, itemIndex) => (itemIndex === index ? 1 : 0));
+    } else if (otherSum <= 0) {
+        const share = remaining / (count - 1);
+        raw = current.map((_, itemIndex) => (itemIndex === index ? next : share));
+    } else {
+        const scale = remaining / otherSum;
+        raw = current.map((value, itemIndex) => (itemIndex === index ? next : value * scale));
+    }
+
+    const rounded = raw.map(value => Math.round(value * 1000) / 1000);
+    const roundedSum = rounded.reduce((sum, value) => sum + value, 0);
+    let drift = Math.round((1 - roundedSum) * 1000) / 1000;
+    if (drift !== 0) {
+        let absorb = rounded.findIndex((value, itemIndex) => (
+            itemIndex !== index && value + drift >= 0 && value + drift <= 1
+        ));
+        if (absorb < 0 && rounded[index] + drift >= 0 && rounded[index] + drift <= 1) {
+            absorb = index;
+        }
+        if (absorb >= 0) {
+            rounded[absorb] = Math.round((rounded[absorb] + drift) * 1000) / 1000;
+        }
+    }
+    return rounded;
 }
 
 export function buildPrepCache(features, indicators) {

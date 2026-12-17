@@ -8,6 +8,7 @@ import {
     applyCustomCompositeToGeoJson,
     clearCustomCompositeFromGeoJson,
     slidersToWeights,
+    redistributeSlidersToUnitSum,
     attachOverallPillarsToFeatures,
     scoreFeaturesOfficialRecipe,
     scoresByJoinFromGeoJson,
@@ -61,6 +62,13 @@ function isCompositeSectionOpen() {
 let context = null;
 let activeLayerId = null;
 let weightsConfig = null;
+
+/**
+ * true: moving a slider rescales the others so the visible weights sum to 1.
+ * false: old method — each slider moves on its own, and slidersToWeights
+ * normalizes them only when Create or Apply runs.
+ */
+const LIVE_UNIT_SUM_SLIDERS = true;
 
 export function initCompositeWeightSandbox(appContext) {
     context = appContext;
@@ -119,15 +127,34 @@ function bindPanelControls() {
         if (!(input instanceof HTMLInputElement) || !input.classList.contains('composite-sandbox-slider')) {
             return;
         }
-        const valueEl = input.closest('.composite-sandbox-slider-row')?.querySelector('.composite-sandbox-slider-value');
-        if (valueEl) valueEl.textContent = formatWeight(input.value);
         const panel = input.closest('[data-sandbox-layer]');
         const layerId = panel?.dataset?.sandboxLayer;
         if (!layerId || !weightsConfig) return;
         const resolution = context?.getActiveResolution?.() || getSandboxResolution();
         const themeConfig = getThemeConfig(layerId, resolution, weightsConfig);
         if (!themeConfig) return;
-        setSliderValues(resolution, layerId, collectSliderValues(panel, themeConfig));
+
+        if (!LIVE_UNIT_SUM_SLIDERS) {
+            const valueEl = input.closest('.composite-sandbox-slider-row')?.querySelector('.composite-sandbox-slider-value');
+            if (valueEl) valueEl.textContent = formatWeight(input.value);
+            setSliderValues(resolution, layerId, collectSliderValues(panel, themeConfig));
+            updatePanelButtons(panel, themeConfig, resolution);
+            window.currentInfoPanel?.renderSandboxChanges?.();
+            return;
+        }
+
+        const current = collectSliderValues(panel, themeConfig);
+        const changedIndex = themeConfig.indicators.findIndex((indicator, index) => {
+            const control = panel.querySelector(`#cs-slider-${layerId}-${index}`);
+            return control === input;
+        });
+        const nextValues = redistributeSlidersToUnitSum(
+            current,
+            changedIndex < 0 ? 0 : changedIndex,
+            Number(input.value)
+        );
+        writeSliderValues(panel, themeConfig, nextValues);
+        setSliderValues(resolution, layerId, nextValues);
         updatePanelButtons(panel, themeConfig, resolution);
         window.currentInfoPanel?.renderSandboxChanges?.();
     });
@@ -316,6 +343,16 @@ function collectSliderValues(panel, themeConfig) {
     return themeConfig.indicators.map((ind, index) => {
         const input = host.querySelector(`#cs-slider-${panel.dataset.sandboxLayer}-${index}`);
         return input ? Number(input.value) : ind.defaultWeight;
+    });
+}
+
+function writeSliderValues(panel, themeConfig, values) {
+    themeConfig.indicators.forEach((indicator, index) => {
+        const input = panel.querySelector(`#cs-slider-${panel.dataset.sandboxLayer}-${index}`);
+        const valueEl = input?.closest('.composite-sandbox-slider-row')?.querySelector('.composite-sandbox-slider-value');
+        const value = values[index];
+        if (input) input.value = String(value);
+        if (valueEl) valueEl.textContent = formatWeight(value);
     });
 }
 
