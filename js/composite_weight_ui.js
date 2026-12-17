@@ -4,11 +4,14 @@
 
 import {
     buildPrepCache,
+    computeCompositeForProperties,
     applyCustomCompositeToGeoJson,
     clearCustomCompositeFromGeoJson,
     slidersToWeights,
     attachOverallPillarsToFeatures,
-    buildJoinMapFromGeoJson,
+    scoreFeaturesOfficialRecipe,
+    scoresByJoinFromGeoJson,
+    pickJoinValue,
     CUSTOM_COMPOSITE_FIELD
 } from './composite_score.js';
 import {
@@ -16,20 +19,28 @@ import {
     getThemeConfig,
     isCompositeWeightEligible,
     isOverallPillarMode,
+    COMPOSITE_WEIGHT_ENABLED_LAYERS,
     COMPOSITE_WEIGHT_ENABLED_RESOLUTIONS
 } from './composite_weight_config.js';
 import {
     setSandboxComputing,
-    setSandboxActive,
-    setSandboxSnapshot,
-    resetSandboxState,
+    setSandboxView,
+    isSandboxViewOn,
     isSandboxActive,
     isSandboxComputing,
     getSandboxLayerId,
-    getSandboxCompareView,
-    setSandboxCompareView,
     getSandboxState,
-    SANDBOX_COMPARE_VIEWS
+    getSandboxResolution,
+    setSandboxResolution,
+    getSliderValues,
+    setSliderValues,
+    setThemeScoreEntry,
+    clearThemeScoreEntry,
+    setOverallScoreEntry,
+    getSession,
+    clearResolutionSession,
+    listCustomLayerIds,
+    hasSandboxCustomSession
 } from './composite_sandbox_state.js';
 import { isColorOnlyMode } from './map_display_controls.js';
 import { syncSandboxBodyClasses, installSandboxGuard } from './composite_sandbox_guard.js';
@@ -69,10 +80,18 @@ function bindPanelControls() {
         const target = event.target;
         if (!(target instanceof Element)) return;
 
+        if (target.closest('#compositeSandboxToggleBtn')) {
+            void toggleSandboxView();
+            return;
+        }
         if (target.closest('#compositeSandboxCreateBtn, .composite-sandbox-create-btn')) {
             const panel = target.closest('[data-sandbox-layer]');
             const layerId = panel?.dataset?.sandboxLayer || activeLayerId;
             void createWeightedMap(layerId);
+            return;
+        }
+        if (target.closest('.composite-sandbox-apply-overall-btn')) {
+            void recalculateOverallFromSession();
             return;
         }
         if (target.closest('#compositeSandboxBannerExportBtn')) {
@@ -96,6 +115,14 @@ function bindPanelControls() {
         }
         const valueEl = input.closest('.composite-sandbox-slider-row')?.querySelector('.composite-sandbox-slider-value');
         if (valueEl) valueEl.textContent = formatWeight(input.value);
+        const panel = input.closest('[data-sandbox-layer]');
+        const layerId = panel?.dataset?.sandboxLayer;
+        if (!layerId || !weightsConfig) return;
+        const resolution = context?.getActiveResolution?.() || getSandboxResolution();
+        const themeConfig = getThemeConfig(layerId, resolution, weightsConfig);
+        if (!themeConfig) return;
+        setSliderValues(resolution, layerId, collectSliderValues(panel, themeConfig));
+        window.currentInfoPanel?.renderSandboxChanges?.();
     });
 }
 
@@ -115,7 +142,7 @@ export async function syncCompositeSandboxPanel(layerId = null, resolution = nul
     const inSandbox = isSandboxActive();
     const computing = isSandboxComputing();
     const sectionOpen = isCompositeSectionOpen();
-    const sandboxLayerId = inSandbox ? getSandboxLayerId() : null;
+    setSandboxResolution(res);
 
     document.querySelectorAll('[data-sandbox-layer]').forEach(panel => {
         const panelLayerId = panel.dataset.sandboxLayer;
@@ -124,95 +151,91 @@ export async function syncCompositeSandboxPanel(layerId = null, resolution = nul
             isCompositeWeightEligible(panelLayerId, res, weightsConfig) &&
             context?.isLayerActive?.(panelLayerId);
 
-        const showForSandbox = inSandbox && sandboxLayerId === panelLayerId;
-        const visible = sectionOpen && (eligible || showForSandbox);
-        panel.hidden = !visible;
+        panel.hidden = !(sectionOpen && eligible);
 
-        if (!visible) return;
-
-        const themeConfig = getThemeConfig(panelLayerId, res, weightsConfig);
-        if (!themeConfig) {
-            panel.hidden = true;
-            return;
-        }
-
-        const lockInputs = (inSandbox && sandboxLayerId === panelLayerId) || computing;
-        renderSliderRows(panel, themeConfig, lockInputs);
-        updatePanelButtons(panel, panelLayerId);
-        if (showForSandbox && panel instanceof HTMLDetailsElement) {
-            panel.open = true;
+        if (!panel.hidden) {
+            const themeConfig = getThemeConfig(panelLayerId, res, weightsConfig);
+            if (!themeConfig) {
+                panel.hidden = true;
+                return;
+            }
+            renderSliderRows(panel, themeConfig, res);
+            updatePanelButtons(panel);
         }
     });
+
+    const toggleBtn = document.getElementById('compositeSandboxToggleBtn');
+    if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', inSandbox ? 'true' : 'false');
+        toggleBtn.classList.toggle('is-active', inSandbox);
+        toggleBtn.disabled = computing;
+    }
 
     if (banner) banner.hidden = !inSandbox;
     if (computingOverlay) computingOverlay.hidden = !computing;
 
     syncSandboxBodyClasses();
     updateCompareControls();
+    window.currentInfoPanel?.renderSandboxChanges?.();
 }
 
-function updatePanelButtons(panel, panelLayerId) {
-    const sandbox = isSandboxActive() && getSandboxLayerId() === panelLayerId;
+function updatePanelButtons(panel) {
     const computing = isSandboxComputing();
-    const createBtn = panel.querySelector('.composite-sandbox-create-btn');
-
-    if (createBtn) {
-        createBtn.hidden = sandbox;
-        createBtn.disabled = computing;
-    }
+    panel.querySelectorAll('.composite-sandbox-create-btn, .composite-sandbox-apply-overall-btn').forEach(button => {
+        button.hidden = false;
+        button.disabled = computing;
+    });
     panel.querySelectorAll('.composite-sandbox-slider').forEach(input => {
-        input.disabled = sandbox || computing;
+        input.disabled = computing;
     });
 }
 
 function updateCompareControls() {
     const sandbox = isSandboxActive();
-    const computing = isSandboxComputing();
-    const view = getSandboxCompareView();
+    const resolution = context?.getActiveResolution?.() || getSandboxResolution();
+    const session = getSession(resolution);
 
     const compareBanner = document.getElementById('compositeSandboxCompareBanner');
-    if (compareBanner) {
-        compareBanner.hidden = !sandbox;
-    }
+    if (compareBanner) compareBanner.hidden = true;
     const displayBanner = document.getElementById('compositeSandboxDisplayBanner');
     if (displayBanner) {
         displayBanner.hidden = true;
         displayBanner.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('.composite-sandbox-compare-btn[data-view]').forEach(btn => {
-        const isActive = btn.dataset.view === view;
-        btn.classList.toggle('is-active', isActive);
-        btn.disabled = computing;
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-
     const bannerText = document.getElementById('compositeSandboxBannerText');
-    if (bannerText) {
+    if (bannerText && sandbox) {
         const colorNote = isColorOnlyMode() ? 'color only' : 'patterns and icons';
-        bannerText.textContent =
-            view === SANDBOX_COMPARE_VIEWS.BEFORE
-                ? `Sandbox — viewing Before (official score, ${colorNote}).`
-                : `Sandbox — viewing After (experimental weighted score, ${colorNote}).`;
+        if (session.overall) {
+            bannerText.textContent =
+                `Sandbox on — customized overall from your theme weights (${colorNote}). Turn Sandbox off to see the official index.`;
+        } else if (Object.keys(session.themes).length) {
+            bannerText.textContent =
+                `Sandbox on — customized theme scores (${colorNote}). Apply & recalculate overall vul. to update the overall index.`;
+        } else {
+            bannerText.textContent =
+                'Sandbox on — adjust weights, then Apply & recalculate overall vul. The official map stays in place until then.';
+        }
     }
 }
 
-function renderSliderRows(panel, themeConfig, inputsDisabled) {
+function renderSliderRows(panel, themeConfig, resolution) {
     const host = panel.querySelector('.composite-sandbox-sliders');
     if (!host) return;
 
-    const existing = new Map();
-    if (inputsDisabled) {
-        host.querySelectorAll('.composite-sandbox-slider').forEach(input => {
-            existing.set(input.dataset.field, input.value);
-        });
+    const signature = `${resolution}|${themeConfig.indicators.map(ind => ind.field).join('|')}`;
+    if (host.dataset.signature === signature && host.querySelector('.composite-sandbox-slider')) {
+        return;
     }
+    host.dataset.signature = signature;
 
+    const saved = getSliderValues(resolution, panel.dataset.sandboxLayer);
+    const computing = isSandboxComputing();
     host.innerHTML = themeConfig.indicators
         .map((ind, index) => {
-            const initial =
-                (inputsDisabled && existing.has(ind.field) ? existing.get(ind.field) : null) ??
-                String(ind.defaultWeight);
+            const initial = saved && Number.isFinite(Number(saved[index]))
+                ? saved[index]
+                : ind.defaultWeight;
             const safeLabel = escapeHtml(ind.label || ind.field);
             const safeField = escapeHtml(ind.field);
             return `
@@ -230,7 +253,7 @@ function renderSliderRows(panel, themeConfig, inputsDisabled) {
                             max="1"
                             step="0.001"
                             value="${initial}"
-                            ${inputsDisabled ? 'disabled' : ''}
+                            ${computing ? 'disabled' : ''}
                         >
                         <span class="composite-sandbox-slider-value">${formatWeight(initial)}</span>
                     </div>
@@ -249,14 +272,134 @@ function collectSliderValues(panel, themeConfig) {
     });
 }
 
+function slidersMatchDefaults(sliderValues, indicators) {
+    return indicators.every((indicator, index) => {
+        const value = Number(sliderValues[index]);
+        const official = Number(indicator.defaultWeight) || 0;
+        return Math.abs((Number.isFinite(value) ? value : official) - official) < 0.0005;
+    });
+}
+
+function rememberSliderValues(layerId, resolution, themeConfig) {
+    const panel = getPanelForLayer(layerId);
+    const fromPanel = panel && !panel.hidden && panel.querySelector('.composite-sandbox-slider')
+        ? collectSliderValues(panel, themeConfig)
+        : null;
+    const values = fromPanel || getSliderValues(resolution, layerId) || themeConfig.indicators.map(ind => ind.defaultWeight);
+    setSliderValues(resolution, layerId, values);
+    return values;
+}
+
+function scoreThemeGeoJson(geoJson, indicators, sliderValues, joinKeys) {
+    const prep = buildPrepCache(geoJson.features, indicators);
+    const weights = slidersToWeights(sliderValues);
+    const byJoin = {};
+    geoJson.features.forEach(feature => {
+        if (!feature.properties) feature.properties = {};
+        const score = computeCompositeForProperties(feature.properties, prep, weights);
+        feature.properties[CUSTOM_COMPOSITE_FIELD] = score;
+        const key = pickJoinValue(feature.properties, joinKeys);
+        if (key) byJoin[key] = score;
+    });
+    return { byJoin, weights };
+}
+
+async function loadSourceGeoJson(layerId, resolution) {
+    const loaded = context.getLayerGeoJson?.(layerId);
+    if (loaded?.features?.length && context.isLayerActive?.(layerId)) return loaded;
+    return context.getSourceLayerGeoJson?.(layerId, resolution);
+}
+
+async function pillarScoreMap(indicator, resolution, joinKeys) {
+    const sourceLayerId = indicator.sourceLayerId;
+    const sourceField = indicator.sourceField;
+    const sourceGeoJson = await loadSourceGeoJson(sourceLayerId, resolution);
+    if (!sourceGeoJson?.features?.length) {
+        throw new Error(`Could not load ${indicator.label || sourceLayerId}.`);
+    }
+
+    const themeConfig = getThemeConfig(sourceLayerId, resolution, weightsConfig);
+    const canReweight = Boolean(themeConfig && !isOverallPillarMode(themeConfig) && COMPOSITE_WEIGHT_ENABLED_LAYERS.has(sourceLayerId));
+    if (!canReweight) {
+        clearThemeScoreEntry(resolution, sourceLayerId);
+        return scoresByJoinFromGeoJson(sourceGeoJson, joinKeys, sourceField);
+    }
+
+    const sliderValues = rememberSliderValues(sourceLayerId, resolution, themeConfig);
+    if (slidersMatchDefaults(sliderValues, themeConfig.indicators)) {
+        clearCustomCompositeFromGeoJson(sourceGeoJson);
+        clearThemeScoreEntry(resolution, sourceLayerId);
+        return scoresByJoinFromGeoJson(sourceGeoJson, joinKeys, sourceField);
+    }
+
+    const scored = scoreThemeGeoJson(sourceGeoJson, themeConfig.indicators, sliderValues, joinKeys);
+    setThemeScoreEntry(resolution, sourceLayerId, {
+        byJoin: scored.byJoin,
+        joinKeys,
+        weights: scored.weights,
+        method: 'sliders'
+    });
+    return scored.byJoin;
+}
+
+function sourceMapsFromPillarScores(themeConfig, pillarScores) {
+    const sourceMaps = {};
+    themeConfig.indicators.forEach(indicator => {
+        const byJoin = pillarScores[indicator.sourceLayerId] || {};
+        const field = indicator.sourceField;
+        sourceMaps[indicator.sourceLayerId] = {
+            byKey: new Map(
+                Object.entries(byJoin).map(([key, score]) => [key, { [field]: score }])
+            ),
+            field
+        };
+    });
+    return sourceMaps;
+}
+
+async function collectPillarScores(themeConfig, resolution) {
+    const joinKeys = themeConfig.joinKeys || [];
+    const pillarScores = {};
+    for (const indicator of themeConfig.indicators) {
+        pillarScores[indicator.sourceLayerId] = await pillarScoreMap(indicator, resolution, joinKeys);
+        await deferToNextFrame();
+    }
+    return { joinKeys, pillarScores };
+}
+
+function storeOverallScores(resolution, overallGeoJson, themeConfig, scoresByIndex, weights, method) {
+    const joinKeys = themeConfig.joinKeys || [];
+    const byJoin = {};
+    overallGeoJson.features.forEach((feature, index) => {
+        if (!feature.properties) feature.properties = {};
+        const score = scoresByIndex[index];
+        feature.properties[CUSTOM_COMPOSITE_FIELD] = score;
+        const key = pickJoinValue(feature.properties, joinKeys);
+        if (key && Number.isFinite(score)) byJoin[key] = score;
+    });
+    setOverallScoreEntry(resolution, {
+        byJoin,
+        joinKeys,
+        weights,
+        method,
+        indicators: themeConfig.indicators.map((indicator, index) => ({
+            field: indicator.field,
+            label: indicator.label || indicator.field,
+            sourceLayerId: indicator.sourceLayerId,
+            weight: weights[index]
+        }))
+    });
+}
+
 async function createWeightedMap(layerId) {
-    if (!context || isSandboxLockedLocal()) return;
+    if (!context || isSandboxComputing()) return;
 
     const targetLayerId = layerId || activeLayerId || context.getCurrentCompositeLayerId?.();
     const resolution = context.getActiveResolution?.() || 'district';
     if (!targetLayerId || !context.isLayerActive?.(targetLayerId)) return;
 
     await ensureWeightsConfig();
+    setSandboxResolution(resolution);
     const themeConfig = getThemeConfig(targetLayerId, resolution, weightsConfig);
     if (!themeConfig) return;
 
@@ -267,8 +410,7 @@ async function createWeightedMap(layerId) {
         return;
     }
 
-    const sliderValues = collectSliderValues(panel, themeConfig);
-    setSandboxSnapshot({ subindicatorCleared: true });
+    const sliderValues = rememberSliderValues(targetLayerId, resolution, themeConfig);
     if (targetLayerId !== 'svOverallTensionLayer') {
         clearSubindicatorSelection(targetLayerId);
         renderSVSubindicatorPanel(targetLayerId);
@@ -277,61 +419,130 @@ async function createWeightedMap(layerId) {
         }
     }
 
-    setSandboxComputing(targetLayerId, resolution, themeConfig, sliderValues);
+    setSandboxComputing(true);
     syncCompositeSandboxPanel(targetLayerId, resolution);
 
     try {
         await deferToNextFrame();
-
+        let weights = slidersToWeights(sliderValues);
         if (isOverallPillarMode(themeConfig)) {
-            await attachPillarsFromSources(rawGeoJson, themeConfig, resolution);
+            const { pillarScores } = await collectPillarScores(themeConfig, resolution);
+            attachOverallPillarsToFeatures(
+                rawGeoJson,
+                themeConfig,
+                sourceMapsFromPillarScores(themeConfig, pillarScores)
+            );
         }
 
         const prepCache = buildPrepCache(rawGeoJson.features, themeConfig.indicators);
-        const weights = slidersToWeights(sliderValues);
-        applyCustomCompositeToGeoJson(rawGeoJson, prepCache, weights);
-        setSandboxActive(prepCache);
-        await context.refreshSandboxLayer?.(targetLayerId);
+        weights = slidersToWeights(sliderValues);
+        const scoresByIndex = rawGeoJson.features.map(feature =>
+            computeCompositeForProperties(feature.properties || {}, prepCache, weights)
+        );
+        if (isOverallPillarMode(themeConfig)) {
+            storeOverallScores(resolution, rawGeoJson, themeConfig, scoresByIndex, weights, 'sliders');
+        } else {
+            applyCustomCompositeToGeoJson(rawGeoJson, prepCache, weights);
+            const joinKeys = getThemeConfig('svOverallTensionLayer', resolution, weightsConfig)?.joinKeys || [];
+            setThemeScoreEntry(resolution, targetLayerId, {
+                byJoin: scoresByJoinFromGeoJson(rawGeoJson, joinKeys, CUSTOM_COMPOSITE_FIELD),
+                joinKeys,
+                weights,
+                method: 'sliders'
+            });
+        }
+        setSandboxView(true);
+        await refreshCustomLayers(resolution);
         syncCompositeSandboxPanel(targetLayerId, resolution);
-        updateCompareControls();
     } catch (error) {
         console.error('Composite sandbox compute failed:', error);
         clearCustomCompositeFromGeoJson(rawGeoJson);
-        resetSandboxState();
+        if (isOverallPillarMode(themeConfig)) {
+            setOverallScoreEntry(resolution, null);
+        } else {
+            clearThemeScoreEntry(resolution, targetLayerId);
+        }
         syncCompositeSandboxPanel(targetLayerId, resolution);
         showSandboxError(panel, error?.message || 'Could not calculate weighted composite.');
+    } finally {
+        setSandboxComputing(false);
+        syncCompositeSandboxPanel(targetLayerId, resolution);
     }
 }
 
-async function attachPillarsFromSources(overallGeoJson, themeConfig, resolution) {
-    const joinKeys = themeConfig.joinKeys || [];
-    const sourceMaps = {};
-    const uniqueSources = [...new Set(themeConfig.indicators.map(ind => ind.sourceLayerId))];
-
-    for (const sourceLayerId of uniqueSources) {
-        const sourceGeoJson = await context.getSourceLayerGeoJson?.(sourceLayerId, resolution);
-        if (!sourceGeoJson?.features?.length) {
-            throw new Error(`Could not load pillar source for ${sourceLayerId}`);
-        }
-        sourceMaps[sourceLayerId] = {
-            byKey: buildJoinMapFromGeoJson(sourceGeoJson, joinKeys),
-            field: themeConfig.indicators.find(ind => ind.sourceLayerId === sourceLayerId)?.sourceField
-        };
+async function recalculateOverallFromSession() {
+    if (!context || isSandboxComputing()) return;
+    const resolution = context.getActiveResolution?.() || 'district';
+    await ensureWeightsConfig();
+    setSandboxResolution(resolution);
+    const themeConfig = getThemeConfig('svOverallTensionLayer', resolution, weightsConfig);
+    const panel = getPanelForLayer('svOverallTensionLayer') || getPanelForLayer(activeLayerId);
+    if (!themeConfig) {
+        showSandboxError(panel, 'Overall weights are not available for this resolution.');
+        return;
     }
 
-    attachOverallPillarsToFeatures(overallGeoJson, themeConfig, sourceMaps);
+    setSandboxComputing(true);
+    syncCompositeSandboxPanel('svOverallTensionLayer', resolution);
+    let overallGeoJson = null;
+    try {
+        await deferToNextFrame();
+        overallGeoJson = await loadSourceGeoJson('svOverallTensionLayer', resolution);
+        if (!overallGeoJson?.features?.length) {
+            throw new Error('Overall layer data is not available.');
+        }
+        const { pillarScores } = await collectPillarScores(themeConfig, resolution);
+        attachOverallPillarsToFeatures(
+            overallGeoJson,
+            themeConfig,
+            sourceMapsFromPillarScores(themeConfig, pillarScores)
+        );
+        const recipe = scoreFeaturesOfficialRecipe(overallGeoJson.features, themeConfig.indicators);
+        storeOverallScores(
+            resolution,
+            overallGeoJson,
+            themeConfig,
+            recipe.scoresByIndex,
+            recipe.weights,
+            'kendall'
+        );
+        setSandboxView(true);
+        await refreshCustomLayers(resolution);
+    } catch (error) {
+        console.error('Overall Kendall recalculation failed:', error);
+        showSandboxError(panel, error?.message || 'Could not recalculate the overall index.');
+    } finally {
+        setSandboxComputing(false);
+        syncCompositeSandboxPanel(context.getCurrentCompositeLayerId?.(), resolution);
+    }
+}
+
+async function refreshCustomLayers(resolution) {
+    const ids = listCustomLayerIds(resolution);
+    if (typeof context.refreshSandboxLayers === 'function') {
+        await context.refreshSandboxLayers(ids);
+        return;
+    }
+    for (const layerId of ids) {
+        await context.refreshSandboxLayer?.(layerId);
+    }
 }
 
 async function deleteWeightedMap() {
-    if (!context || !isSandboxActive()) return;
-    const layerId = getSandboxLayerId();
-    const rawGeoJson = context.getLayerGeoJson?.(layerId);
-    clearCustomCompositeFromGeoJson(rawGeoJson);
-    resetSandboxState();
-    if (layerId) {
-        await context.refreshSandboxLayer?.(layerId);
+    if (!context || isSandboxComputing()) return;
+    const resolution = context.getActiveResolution?.() || getSandboxResolution();
+    const layerIds = listCustomLayerIds(resolution);
+    clearResolutionSession(resolution);
+    setSandboxView(false);
+    context.clearSandboxScoreFields?.();
+    if (typeof context.refreshSandboxLayers === 'function') {
+        await context.refreshSandboxLayers(layerIds);
+    } else {
+        for (const layerId of layerIds) {
+            await context.refreshSandboxLayer?.(layerId);
+        }
     }
-    syncCompositeSandboxPanel(context.getCurrentCompositeLayerId?.(), context.getActiveResolution?.());
+    syncCompositeSandboxPanel(context.getCurrentCompositeLayerId?.(), resolution);
 }
 
 const EXPORT_DIR_IDB = {
@@ -355,17 +566,21 @@ async function exportWeightedMap() {
     }
 
     try {
+        await ensureWeightsConfig();
         const sandbox = getSandboxState();
-        const layerId = sandbox.layerId || getSandboxLayerId();
-        const themeConfig = sandbox.themeConfig;
         const resolution = sandbox.resolution || context.getActiveResolution?.() || 'district';
-        const sliderValues = Array.isArray(sandbox.sliderValues) ? sandbox.sliderValues : [];
+        const session = getSession(resolution);
+        const layerId = session.overall ? 'svOverallTensionLayer' : Object.keys(session.themes)[0];
+        const themeConfig = getThemeConfig(layerId, resolution, weightsConfig);
+        const sliderValues = session.overall && layerId === 'svOverallTensionLayer'
+            ? session.overall.weights
+            : (getSliderValues(resolution, layerId) || themeConfig?.indicators?.map(ind => ind.defaultWeight) || []);
 
         if (!layerId || !themeConfig?.indicators?.length) {
             throw new Error('Nothing to export yet.');
         }
 
-        const rawGeoJson = context.getLayerGeoJson?.(layerId);
+        const rawGeoJson = await loadSourceGeoJson(layerId, resolution);
         if (!rawGeoJson?.features?.length) {
             throw new Error('Layer data is not loaded.');
         }
@@ -779,25 +994,23 @@ function slugifyFilename(value) {
         .slice(0, 60) || 'layer';
 }
 
-async function switchCompareView(view) {
-    if (!context || !isSandboxActive() || isSandboxComputing()) return;
-    const nextView =
-        view === SANDBOX_COMPARE_VIEWS.BEFORE
-            ? SANDBOX_COMPARE_VIEWS.BEFORE
-            : SANDBOX_COMPARE_VIEWS.AFTER;
-    if (getSandboxCompareView() === nextView) return;
-
-    setSandboxCompareView(nextView);
-    const layerId = getSandboxLayerId();
-    if (layerId) {
-        await context.refreshSandboxLayer?.(layerId);
+async function toggleSandboxView() {
+    if (!context || isSandboxComputing()) return;
+    const resolution = context.getActiveResolution?.() || getSandboxResolution();
+    setSandboxResolution(resolution);
+    setSandboxView(!isSandboxViewOn());
+    const refreshIds = new Set(listCustomLayerIds(resolution));
+    COMPOSITE_WEIGHT_ENABLED_LAYERS.forEach(layerId => {
+        if (context.isLayerActive?.(layerId)) refreshIds.add(layerId);
+    });
+    if (typeof context.refreshSandboxLayers === 'function') {
+        await context.refreshSandboxLayers([...refreshIds]);
     }
-    updateCompareControls();
-    syncCompositeSandboxPanel(layerId, context.getActiveResolution?.());
+    syncCompositeSandboxPanel(context.getCurrentCompositeLayerId?.(), resolution);
 }
 
-function isSandboxLockedLocal() {
-    return isSandboxActive() || isSandboxComputing();
+async function switchCompareView() {
+    await toggleSandboxView();
 }
 
 function deferToNextFrame() {
@@ -830,11 +1043,128 @@ function showSandboxError(panel, message) {
     }, 6000);
 }
 
+function changedWeightRows(indicators, values) {
+    const rows = [];
+    indicators.forEach((indicator, index) => {
+        const official = Number(indicator.defaultWeight) || 0;
+        const current = Number(values?.[index]);
+        if (!Number.isFinite(current)) return;
+        if (Math.abs(current - official) < 0.0005) return;
+        rows.push({
+            label: indicator.label || indicator.field,
+            official,
+            current
+        });
+    });
+    return rows;
+}
+
+function weightChangeTable(rows) {
+    const body = rows.map(row => `
+        <tr>
+            <td>${escapeHtml(row.label)}</td>
+            <td>${row.official.toFixed(3)}</td>
+            <td>${row.current.toFixed(3)}</td>
+            <td>${row.current - row.official > 0 ? '+' : ''}${(row.current - row.official).toFixed(3)}</td>
+        </tr>
+    `).join('');
+    return `
+        <table class="sandbox-change-table">
+            <thead>
+                <tr><th>Weight</th><th>Official</th><th>Yours</th><th>Change</th></tr>
+            </thead>
+            <tbody>${body}</tbody>
+        </table>
+    `;
+}
+
+function getSandboxWeightChangeReport() {
+    const resolution = document.querySelector('.sv-admin-resolution-btn.active')?.dataset?.resolution
+        || getSandboxResolution();
+    if (!weightsConfig) {
+        void ensureWeightsConfig().then(() => {
+            window.currentInfoPanel?.renderSandboxChanges?.();
+        }).catch(() => {});
+        return { html: '<p class="sandbox-changes-empty">Weight settings are still loading.</p>' };
+    }
+
+    const session = getSession(resolution);
+    const sections = [];
+    COMPOSITE_WEIGHT_ENABLED_LAYERS.forEach(layerId => {
+        const theme = getThemeConfig(layerId, resolution, weightsConfig);
+        const saved = getSliderValues(resolution, layerId);
+        if (!theme?.indicators?.length || !saved) return;
+        const rows = changedWeightRows(theme.indicators, saved);
+        if (!rows.length) return;
+        const kendallReplaced = layerId === 'svOverallTensionLayer' && session.overall?.method === 'kendall';
+        sections.push({
+            title: theme.themeName || layerId,
+            note: kendallReplaced
+                ? 'Slider edits. The map overall is using the Kendall weights below.'
+                : 'Slider edits',
+            rows
+        });
+    });
+
+    if (session.overall?.method === 'kendall' && Array.isArray(session.overall.indicators)) {
+        const theme = getThemeConfig('svOverallTensionLayer', resolution, weightsConfig);
+        const rows = session.overall.indicators.flatMap(indicator => {
+            const official = theme?.indicators?.find(item => item.field === indicator.field);
+            const officialWeight = Number(official?.defaultWeight) || 0;
+            const current = Number(indicator.weight) || 0;
+            if (Math.abs(current - officialWeight) < 0.0005) return [];
+            return [{
+                label: indicator.label || official?.label || indicator.field,
+                official: officialWeight,
+                current
+            }];
+        });
+        if (rows.length) {
+            sections.push({
+                title: 'Overall Vulnerability Index',
+                note: 'Kendall weights calculated from the edited theme scores',
+                rows
+            });
+        }
+    }
+
+    const status = isSandboxViewOn()
+        ? `Sandbox is on for ${resolution}. The map is showing the customized scores.`
+        : `Sandbox is off for ${resolution}. The map is showing official scores. Edits stay available for this session.`;
+
+    if (!sections.length) {
+        return {
+            html: `
+                <p class="sandbox-changes-status">${escapeHtml(status)}</p>
+                <p class="sandbox-changes-empty">No weights have been changed for this resolution. Open a layer’s Weights panel and move a slider.</p>
+            `
+        };
+    }
+
+    const body = sections.map(section => `
+        <section class="sandbox-change-layer">
+            <h5>${escapeHtml(section.title)}</h5>
+            <p class="sandbox-changes-status">${escapeHtml(section.note)}</p>
+            ${weightChangeTable(section.rows)}
+        </section>
+    `).join('');
+
+    return {
+        html: `<p class="sandbox-changes-status">${escapeHtml(status)}</p>${body}`
+    };
+}
+
+window.getSandboxWeightChangeReport = getSandboxWeightChangeReport;
+
 export function blockCompositeSandboxNavigation() {
-    return isSandboxLockedLocal();
+    return isSandboxComputing();
+}
+
+export function blockCustomOverallForSandbox() {
+    return isSandboxComputing() || hasSandboxCustomSession();
 }
 
 window.syncCompositeSandboxPanel = syncCompositeSandboxPanel;
 
-export { usesCustomComposite } from './composite_sandbox_state.js';
+export { usesCustomComposite, hasSandboxCustomSession } from './composite_sandbox_state.js';
 export { CUSTOM_COMPOSITE_FIELD } from './composite_score.js';

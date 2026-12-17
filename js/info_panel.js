@@ -191,8 +191,8 @@ export class InfoPanel {
                 <button class="info-panel-tab" type="button" data-tab="analysis" role="tab" aria-selected="false">
                     Analysis
                 </button>
-                <button class="info-panel-tab" type="button" data-tab="ask-ai" role="tab" aria-selected="false">
-                    Ask AI
+                <button class="info-panel-tab" type="button" data-tab="sandbox" role="tab" aria-selected="false">
+                    Sandbox
                 </button>
             </div>
 
@@ -222,21 +222,13 @@ export class InfoPanel {
                     </div>
                 </section>
 
-                <section class="info-panel-tab-panel" data-panel="ask-ai" role="tabpanel" hidden>
-                    <div class="info-panel-section ask-ai-section">
+                <section class="info-panel-tab-panel" data-panel="sandbox" role="tabpanel" hidden>
+                    <div class="info-panel-section sandbox-changes-section">
                         <div class="section-header">
-                            <h4>Ask AI</h4>
+                            <h4>Sandbox</h4>
                         </div>
-                        <p class="ask-ai-hint">Enter a prompt below.</p>
-                        <textarea
-                            id="ask-ai-prompt-input"
-                            class="ask-ai-textarea"
-                            placeholder="Type your prompt..."
-                            rows="4"
-                        ></textarea>
-                        <button class="run-analysis-btn ask-ai-submit-btn" type="button">Send</button>
-                        <div id="ask-ai-placeholder-response" class="ask-ai-placeholder-response" hidden>
-                            AI will be featured at a later stage.
+                        <div id="sandbox-changes-list" class="sandbox-changes-list">
+                            <p class="sandbox-changes-empty">No weight changes yet.</p>
                         </div>
                     </div>
                 </section>
@@ -393,18 +385,6 @@ setupEventListeners() {
     const analysisBtn = this.container.querySelector('.run-analysis-btn[data-analysis="summary"]');
     if (analysisBtn) {
         analysisBtn.addEventListener('click', () => this.generateSummaryReport());
-    }
-
-    const askAiBtn = this.container.querySelector('.ask-ai-submit-btn');
-    if (askAiBtn) {
-        askAiBtn.addEventListener('click', () => {
-            const input = this.container.querySelector('#ask-ai-prompt-input');
-            const response = this.container.querySelector('#ask-ai-placeholder-response');
-            if (!input || !response) return;
-            const prompt = String(input.value || '').trim();
-            if (!prompt) return;
-            response.hidden = false;
-        });
     }
 
     tabs.forEach(tab => {
@@ -589,6 +569,19 @@ setupEventListeners() {
             panel.classList.toggle('active', isActive);
             panel.hidden = !isActive;
         });
+
+        if (tabName === 'sandbox') {
+            this.renderSandboxChanges();
+        }
+    }
+
+    renderSandboxChanges() {
+        const host = this.container.querySelector('#sandbox-changes-list');
+        if (!host) return;
+        const report = typeof window.getSandboxWeightChangeReport === 'function'
+            ? window.getSandboxWeightChangeReport()
+            : null;
+        host.innerHTML = report?.html || '<p class="sandbox-changes-empty">No weight changes yet.</p>';
     }
 
     getActiveTab() {

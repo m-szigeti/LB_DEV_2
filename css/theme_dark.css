@@ -785,6 +785,24 @@ html.theme-dark .analysis-aoi-dock .aoi-export-btn:disabled {
     opacity: 1;
 }
 
+html.theme-dark .sandbox-change-layer {
+    background: #122033;
+    border-color: #1f3e5a;
+    color: #e8eef4;
+}
+
+html.theme-dark .sandbox-changes-list,
+html.theme-dark .sandbox-changes-status,
+html.theme-dark .sandbox-change-table th,
+html.theme-dark .sandbox-change-table td {
+    color: #e8eef4;
+}
+
+html.theme-dark .sandbox-changes-empty,
+html.theme-dark .sandbox-change-table th {
+    color: #94a3b8;
+}
+
 html.theme-dark .ask-ai-textarea,
 html.theme-dark .ask-ai-placeholder-response {
     background: #09111b;

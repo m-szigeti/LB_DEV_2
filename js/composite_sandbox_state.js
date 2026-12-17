@@ -1,126 +1,152 @@
 /**
- * Sandbox mode state for experimental composite weight previews.
+ * Session-wide experimental weight sandbox.
+ * Custom scores are kept per resolution in memory. The map reads them only
+ * while the sandbox view is on. Official score fields are never replaced.
  */
 
 import { isColorOnlyMode } from './map_display_controls.js';
 
-export const SANDBOX_MODES = {
-    NORMAL: 'normal',
-    COMPUTING: 'computing',
-    SANDBOX: 'sandbox'
+const OVERALL_LAYER_ID = 'svOverallTensionLayer';
+
+const RESOLUTIONS = ['district', 'governorate', 'cadastre'];
+
+function emptySession() {
+    return {
+        sliders: {},
+        themes: {},
+        overall: null
+    };
+}
+
+const sessions = {
+    district: emptySession(),
+    governorate: emptySession(),
+    cadastre: emptySession()
 };
 
 const state = {
-    mode: SANDBOX_MODES.NORMAL,
-    layerId: null,
-    resolution: null,
-    themeConfig: null,
-    prepCache: null,
-    sliderValues: [],
-    snapshot: null,
-    compareView: 'after',
-    displayMode: 'standard'
+    viewCustom: false,
+    computing: false,
+    resolution: 'district'
 };
 
-export const SANDBOX_COMPARE_VIEWS = {
-    BEFORE: 'before',
-    AFTER: 'after'
-};
-
-export const SANDBOX_DISPLAY_MODES = {
-    STANDARD: 'standard',
-    SINGLE_COLOR: 'single-color'
-};
-
-export function getSandboxState() {
-    return { ...state };
+export function getSandboxResolution() {
+    return state.resolution;
 }
 
-export function getSandboxMode() {
-    return state.mode;
+export function setSandboxResolution(resolution) {
+    if (RESOLUTIONS.includes(resolution)) {
+        state.resolution = resolution;
+    }
+}
+
+export function isSandboxViewOn() {
+    return state.viewCustom;
+}
+
+export function setSandboxView(on) {
+    state.viewCustom = Boolean(on);
 }
 
 export function isSandboxActive() {
-    return state.mode === SANDBOX_MODES.SANDBOX;
+    return state.viewCustom;
 }
 
 export function isSandboxComputing() {
-    return state.mode === SANDBOX_MODES.COMPUTING;
+    return state.computing;
 }
 
+export function setSandboxComputing(computing) {
+    state.computing = Boolean(computing);
+}
+
+/** Sidebar and layer switches stay available. Lock only while a calculation runs. */
 export function isSandboxLocked() {
-    return state.mode === SANDBOX_MODES.COMPUTING || state.mode === SANDBOX_MODES.SANDBOX;
+    return state.computing;
+}
+
+export function getSession(resolution = state.resolution) {
+    if (!sessions[resolution]) sessions[resolution] = emptySession();
+    return sessions[resolution];
+}
+
+export function getSliderValues(resolution, layerId) {
+    const saved = getSession(resolution).sliders[layerId];
+    return Array.isArray(saved) ? saved.slice() : null;
+}
+
+export function setSliderValues(resolution, layerId, values) {
+    if (!layerId || !Array.isArray(values)) return;
+    getSession(resolution).sliders[layerId] = values.map(value => Number(value) || 0);
+}
+
+export function setThemeScoreEntry(resolution, layerId, entry) {
+    if (!layerId) return;
+    getSession(resolution).themes[layerId] = entry;
+}
+
+export function clearThemeScoreEntry(resolution, layerId) {
+    delete getSession(resolution).themes[layerId];
+}
+
+export function setOverallScoreEntry(resolution, entry) {
+    getSession(resolution).overall = entry;
+}
+
+export function getLayerScoreEntry(resolution, layerId) {
+    const session = getSession(resolution);
+    if (layerId === OVERALL_LAYER_ID) return session.overall;
+    return session.themes[layerId] || null;
 }
 
 export function usesCustomComposite(layerId) {
-    return (
-        state.mode === SANDBOX_MODES.SANDBOX &&
-        state.layerId === layerId &&
-        state.compareView === SANDBOX_COMPARE_VIEWS.AFTER
-    );
+    if (!state.viewCustom || !layerId) return false;
+    return Boolean(getLayerScoreEntry(state.resolution, layerId)?.byJoin);
 }
 
-export function getSandboxCompareView() {
-    return state.compareView;
+export function hasSandboxCustomSession() {
+    return RESOLUTIONS.some(resolution => {
+        const session = sessions[resolution];
+        if (!session) return false;
+        return Boolean(session.overall) || Object.keys(session.themes).length > 0;
+    });
 }
 
-export function setSandboxCompareView(view) {
-    if (state.mode !== SANDBOX_MODES.SANDBOX) return;
-    state.compareView = view === SANDBOX_COMPARE_VIEWS.BEFORE
-        ? SANDBOX_COMPARE_VIEWS.BEFORE
-        : SANDBOX_COMPARE_VIEWS.AFTER;
+export function sessionHasCustomScores(resolution = state.resolution) {
+    const session = getSession(resolution);
+    return Boolean(session.overall) || Object.keys(session.themes).length > 0;
 }
 
-export function getSandboxDisplayMode() {
-    return state.displayMode;
+export function listCustomLayerIds(resolution = state.resolution) {
+    const session = getSession(resolution);
+    const ids = Object.keys(session.themes);
+    if (session.overall) ids.push(OVERALL_LAYER_ID);
+    return ids;
 }
 
-export function isSandboxSingleColorMode() {
-    // Display mode is owned by the global map tray control.
-    return isColorOnlyMode();
+export function clearResolutionSession(resolution = state.resolution) {
+    sessions[resolution] = emptySession();
 }
 
-export function setSandboxDisplayMode(_mode) {
-    // No-op: sandbox follows global isColorOnlyMode(); kept for API compatibility.
+export function getSandboxState() {
+    const session = getSession(state.resolution);
+    return {
+        viewCustom: state.viewCustom,
+        computing: state.computing,
+        resolution: state.resolution,
+        sliders: session.sliders,
+        themes: session.themes,
+        overall: session.overall,
+        layerId: session.overall ? OVERALL_LAYER_ID : Object.keys(session.themes)[0] || null
+    };
 }
 
 export function getSandboxLayerId() {
-    return state.layerId;
+    return getSandboxState().layerId;
 }
 
-export function setSandboxComputing(layerId, resolution, themeConfig, sliderValues) {
-    state.mode = SANDBOX_MODES.COMPUTING;
-    state.layerId = layerId;
-    state.resolution = resolution;
-    state.themeConfig = themeConfig;
-    state.sliderValues = [...sliderValues];
-}
-
-export function setSandboxActive(prepCache) {
-    state.mode = SANDBOX_MODES.SANDBOX;
-    state.prepCache = prepCache;
-    state.compareView = SANDBOX_COMPARE_VIEWS.AFTER;
-    // Do not force color-only; tray control is the single source of truth.
-}
-
-export function setSandboxSnapshot(snapshot) {
-    state.snapshot = snapshot;
-}
-
-export function getSandboxSnapshot() {
-    return state.snapshot;
-}
-
-export function resetSandboxState() {
-    state.mode = SANDBOX_MODES.NORMAL;
-    state.layerId = null;
-    state.resolution = null;
-    state.themeConfig = null;
-    state.prepCache = null;
-    state.sliderValues = [];
-    state.snapshot = null;
-    state.compareView = SANDBOX_COMPARE_VIEWS.AFTER;
-    state.displayMode = SANDBOX_DISPLAY_MODES.STANDARD;
+export function isSandboxSingleColorMode() {
+    return isColorOnlyMode();
 }
 
 export function isSandboxSingleColorForLayer(_layerId) {

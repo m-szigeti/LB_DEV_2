@@ -20,28 +20,6 @@
 /** @type {CustomThemeDef[]} */
 export const CUSTOM_OVERALL_THEMES = [
     {
-        themeNumber: 1,
-        layerId: 'svAdmin1Layer',
-        weightsKey: null,
-        title: 'Displacement Pressure',
-        scoreField: 'Displacement Ratio',
-        resolutions: ['governorate', 'district', 'cadastre'],
-        indicators: [
-            { field: 'Displacement Ratio', label: 'Displacement Ratio' },
-            { field: 'Outside CS', label: 'Outside CS' },
-            { field: 'Inside CS', label: 'Inside CS' },
-            { field: 'Overall IDPs', label: 'Overall IDPs' },
-            { field: 'Population', label: 'Population' },
-            { field: 'Number of IDPs', label: 'Number of IDPs' },
-            { field: 'Number of of Palestinians', label: 'Number of Palestinians' },
-            { field: 'Number of registered Syrians', label: 'Number of registered Syrians' },
-            {
-                field: 'Ratio of IDPs, SYR, and palestinians per host residents, at cadastre level',
-                label: 'Ratio of IDPs / Syrians / Palestinians per host residents'
-            }
-        ]
-    },
-    {
         themeNumber: 2,
         layerId: 'svAdmin3Layer',
         weightsKey: '2',

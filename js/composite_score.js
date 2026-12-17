@@ -255,6 +255,30 @@ export function scoreFeaturesOfficialRecipe(features, indicators) {
     return { prep, weights, scoresByIndex };
 }
 
+export function scoresByJoinFromGeoJson(geoJson, joinKeys, scoreField) {
+    const byJoin = {};
+    (geoJson?.features || []).forEach(feature => {
+        const props = feature?.properties;
+        const key = pickJoinValue(props, joinKeys);
+        if (!key) return;
+        const value = toNumericBinaryAware(props?.[scoreField]);
+        if (Number.isFinite(value)) byJoin[key] = value;
+    });
+    return byJoin;
+}
+
+export function writeScoresByJoin(geoJson, byJoin, joinKeys, scoreField = CUSTOM_COMPOSITE_FIELD) {
+    if (!geoJson?.features?.length || !byJoin) return;
+    geoJson.features.forEach(feature => {
+        if (!feature.properties) feature.properties = {};
+        const key = pickJoinValue(feature.properties, joinKeys);
+        const score = byJoin[key];
+        if (Number.isFinite(score)) {
+            feature.properties[scoreField] = score;
+        }
+    });
+}
+
 export function applyCustomCompositeToGeoJson(rawGeoJson, prep, weights) {
     if (!rawGeoJson?.features?.length) return;
     rawGeoJson.features.forEach(feature => {

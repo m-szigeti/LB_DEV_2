@@ -40,19 +40,24 @@ import {
     INTERVENTION_GEOJSON_URL,
     loadInterventionMappingLayer
 } from './intervention_mapping.js';
-import { CUSTOM_COMPOSITE_FIELD } from './composite_score.js';
+import { CUSTOM_COMPOSITE_FIELD, clearCustomCompositeFromGeoJson, pickJoinValue } from './composite_score.js';
 import { getIndicatorDefinitionsForLayer } from './indicator_definitions.js';
 import {
     matchDefinitionsToFields,
     subindicatorOptionsFromDefinitions
 } from './indicator_match.js';
 import {
-    usesCustomComposite
+    usesCustomComposite,
+    isSandboxViewOn,
+    getLayerScoreEntry,
+    setSandboxResolution,
+    isSandboxComputing
 } from './composite_sandbox_state.js';
 import {
     initCompositeWeightSandbox,
     syncCompositeSandboxPanel,
-    blockCompositeSandboxNavigation
+    blockCompositeSandboxNavigation,
+    blockCustomOverallForSandbox
 } from './composite_weight_ui.js';
 import {
     CUSTOM_OVERALL_BUILDER_ENABLED,
@@ -3153,7 +3158,50 @@ function refreshSVEconomicSingleColorMode(map, layers, addLegendEntry) {
     applySVColorOnlyChoropleth('svAdmin2Layer', map, layers, addLegendEntry);
 }
 
+function stampSandboxScoresOnLayer(layerId, layer) {
+    if (!isSandboxViewOn() || !layer) return;
+    const entry = getLayerScoreEntry(getActiveAdminResolution(), layerId);
+    if (!entry?.byJoin) return;
+    const applyProps = props => {
+        if (!props) return;
+        const key = pickJoinValue(props, entry.joinKeys || []);
+        const score = entry.byJoin[key];
+        if (Number.isFinite(score)) props[CUSTOM_COMPOSITE_FIELD] = score;
+    };
+    const raw = layer.layerData?.raw || layer._svPolygonGeoJson;
+    raw?.features?.forEach(feature => applyProps(feature?.properties));
+    const walk = leafletLayer => {
+        if (!leafletLayer || typeof leafletLayer.eachLayer !== 'function') return;
+        leafletLayer.eachLayer(child => {
+            applyProps(child?.feature?.properties);
+            if (typeof child?.eachLayer === 'function') walk(child);
+        });
+    };
+    walk(layer);
+    walk(layer._svChoroplethFillLayer);
+    walk(layer._svAdminOutlineLayer);
+}
+
+function clearSandboxScoreFields(layers) {
+    const clearLayer = layer => {
+        clearCustomCompositeFromGeoJson(layer?.layerData?.raw);
+        clearCustomCompositeFromGeoJson(layer?._svPolygonGeoJson);
+        if (typeof layer?.eachLayer === 'function') {
+            layer.eachLayer(child => {
+                const props = child?.feature?.properties;
+                if (props && CUSTOM_COMPOSITE_FIELD in props) {
+                    delete props[CUSTOM_COMPOSITE_FIELD];
+                }
+            });
+        }
+    };
+    Object.values(layers?.vector || {}).forEach(clearLayer);
+    sourceGeoJsonCache.forEach(data => clearCustomCompositeFromGeoJson(data));
+}
+
 async function refreshSandboxLayer(layerId, map, layers, addLegendEntry) {
+    const layer = layers.vector[layerId];
+    stampSandboxScoresOnLayer(layerId, layer);
     await refreshSVLayerForDisplay(layerId, map, layers, addLegendEntry);
 }
 
@@ -3165,6 +3213,7 @@ async function refreshSVLayerForDisplay(layerId, map, layers, addLegendEntry) {
     const config = layerConfig[layerId];
     const layer = layers.vector[layerId];
     if (!config || !layer || !activeSVLayers.has(layerId)) return;
+    stampSandboxScoresOnLayer(layerId, layer);
 
     const singleColorMode = isColorOnlyMode() && layerId !== DISPLACEMENT_LAYER_ID;
     if (singleColorMode) {
@@ -4260,7 +4309,14 @@ function setupSVRadioControls(map, layers, colorScales, addLegendEntry, removeLe
         },
         getSourceLayerGeoJson: (sourceLayerId, resolution) =>
             getSourceLayerGeoJson(sourceLayerId, resolution, layers),
-        refreshSandboxLayer: layerId => refreshSandboxLayer(layerId, map, layers, addLegendEntry)
+        refreshSandboxLayer: layerId => refreshSandboxLayer(layerId, map, layers, addLegendEntry),
+        refreshSandboxLayers: async layerIds => {
+            for (const layerId of layerIds || []) {
+                if (!activeSVLayers.has(layerId)) continue;
+                await refreshSandboxLayer(layerId, map, layers, addLegendEntry);
+            }
+        },
+        clearSandboxScoreFields: () => clearSandboxScoreFields(layers)
     });
     void syncCompositeSandboxPanel(currentSVLayer, getActiveAdminResolution());
 
@@ -4269,7 +4325,7 @@ function setupSVRadioControls(map, layers, colorScales, addLegendEntry, removeLe
             map,
             layers,
             getActiveResolution: getActiveAdminResolution,
-            isWeightSandboxLocked: () => blockCompositeSandboxNavigation(),
+            isWeightSandboxLocked: () => blockCustomOverallForSandbox(),
             getSourceLayerGeoJson: (sourceLayerId, resolution) =>
                 getSourceLayerGeoJson(sourceLayerId, resolution, layers),
             getOverallGeoJson: resolution =>
@@ -4451,9 +4507,11 @@ function setupSVResolutionSelector(map, layers, colorScales, addLegendEntry, rem
 }
 
 async function applySVResolution(resolution, map, layers, colorScales, addLegendEntry, removeLegendEntry, updateLegend, hideLegend, resolutionButtons = null) {
-    if (blockCompositeSandboxNavigation()) {
+    if (isSandboxComputing() || blockCompositeSandboxNavigation()) {
         return;
     }
+    const resolutionForSandbox = SV_RESOLUTION_CONFIG[resolution] ? resolution : DEFAULT_SV_ADMIN_RESOLUTION;
+    setSandboxResolution(resolutionForSandbox);
     await clearCustomOverallOnResolutionChange();
     sourceGeoJsonCache.clear();
     globalThemeSumsCache = { key: '', value: null };
@@ -4871,6 +4929,7 @@ async function loadSVLayer(layerId, map, layers, colorScales, addLegendEntry, re
             }
             if (expectedVersion !== svResolutionVersion) return;
             layers.vector[layerId] = loadedLayer;
+            stampSandboxScoresOnLayer(layerId, loadedLayer);
             const interactionLayer = getSVPolygonInteractionLayer(loadedLayer) || loadedLayer;
             addInfoPopupHandler(interactionLayer, config.layerType || 'sv-default');
             attachPolygonSelectionHandlers(layerId, interactionLayer, layers, config);

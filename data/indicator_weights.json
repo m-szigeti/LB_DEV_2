@@ -372,15 +372,6 @@
       ],
       "indicators": [
         {
-          "field": "_pillar_T1",
-          "label": "Displacement Pressure",
-          "defaultWeight": 0.182834,
-          "inverted": false,
-          "sourceLayerId": "svAdmin1Layer",
-          "sourceField": "Displacement Ratio",
-          "themeNumber": 1
-        },
-        {
           "field": "_pillar_T2",
           "label": "Tensions and Conflict Risk",
           "defaultWeight": 0.130906,
@@ -767,15 +758,6 @@
         "ADM1_Name"
       ],
       "indicators": [
-        {
-          "field": "_pillar_T1",
-          "label": "Displacement Pressure",
-          "defaultWeight": 0.144279,
-          "inverted": false,
-          "sourceLayerId": "svAdmin1Layer",
-          "sourceField": "Displacement Ratio",
-          "themeNumber": 1
-        },
         {
           "field": "_pillar_T2",
           "label": "Tensions and Conflict Risk",
@@ -1189,15 +1171,6 @@
         "adm3_name"
       ],
       "indicators": [
-        {
-          "field": "_pillar_T1",
-          "label": "Displacement Pressure",
-          "defaultWeight": 0.302406,
-          "inverted": false,
-          "sourceLayerId": "svAdmin1Layer",
-          "sourceField": "Displacement Ratio",
-          "themeNumber": 1
-        },
         {
           "field": "_pillar_T2",
           "label": "Tensions and Conflict Risk",
