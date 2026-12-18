@@ -45,7 +45,8 @@ export const CUSTOM_OVERALL_THEMES = [
         indicators: [
             { field: 'Absolute Vulnerability', label: 'Poverty Level' },
             { field: 'Household Deprivation Score', label: 'Household Deprivation Score' },
-            { field: 'Nighttime light radiance', label: 'Nighttime light radiance' }
+            { field: 'Nighttime light radiance', label: 'Nighttime light radiance' },
+            { field: 'Total decline in Employees since Feb 26', label: 'Total decline in Employees since Feb 26' }
         ]
     },
     {

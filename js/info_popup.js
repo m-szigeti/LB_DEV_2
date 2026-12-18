@@ -911,6 +911,7 @@ function getPrimaryFieldDisplayLabel(fieldName, layerType) {
         'Unemployment rate': 'Unemployment rate',
         'Unemployment rate_max_mean': 'Unemployment rate',
         'Nighttime light radiance': 'Nighttime light radiance',
+        'Total decline in Employees since Feb 26': 'Total decline in Employees since Feb 26',
         'Negative coping tendency': 'Negative coping tendency',
         'Negative Coping Tendency': 'Negative coping tendency',
         'Food insecurity level (IPC)': 'Food insecurity level (IPC)',

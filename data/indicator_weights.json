@@ -67,6 +67,12 @@
           "label": "Nighttime light radiance",
           "defaultWeight": 0.234667,
           "inverted": true
+        },
+        {
+          "field": "Total decline in Employees since Feb 26",
+          "label": "Total decline in Employees since Feb 26",
+          "defaultWeight": 0.0,
+          "inverted": false
         }
       ]
     },
@@ -1190,6 +1196,15 @@
           "themeNumber": 3
         },
         {
+          "field": "_pillar_T4",
+          "label": "Service & Infrastructure Vulnerability",
+          "defaultWeight": 0.114427,
+          "inverted": false,
+          "sourceLayerId": "svAdmin4Layer",
+          "sourceField": "composite_score",
+          "themeNumber": 4
+        },
+        {
           "field": "_pillar_T6",
           "label": "Climate Risk",
           "defaultWeight": 0.203159,
@@ -1197,6 +1212,24 @@
           "sourceLayerId": "svClimateLayer",
           "sourceField": "composite_score",
           "themeNumber": 6
+        },
+        {
+          "field": "_pillar_T7",
+          "label": "Political Vulnerability",
+          "defaultWeight": 0.094527,
+          "inverted": false,
+          "sourceLayerId": "svPoliticalLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 7
+        },
+        {
+          "field": "_pillar_T8",
+          "label": "Gender Based Vulnerabilities",
+          "defaultWeight": 0.18408,
+          "inverted": false,
+          "sourceLayerId": "svGenderLayer",
+          "sourceField": "composite_score",
+          "themeNumber": 8
         }
       ]
     }
