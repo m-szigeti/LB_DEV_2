@@ -68,7 +68,7 @@ let weightsConfig = null;
  * false: old method — each slider moves on its own, and slidersToWeights
  * normalizes them only when Create or Apply runs.
  */
-const LIVE_UNIT_SUM_SLIDERS = true;
+const LIVE_UNIT_SUM_SLIDERS = false;
 
 export function initCompositeWeightSandbox(appContext) {
     context = appContext;

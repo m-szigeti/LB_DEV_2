@@ -97,6 +97,10 @@ export const colorRamps = {
         name: 'White to Dark Red',
         colors: ['#ffffff', '#fecaca', '#f87171', '#dc2626', '#991b1b']
       },
+      whiteToDarkRed3: {
+        name: 'White to Dark Red (3 classes)',
+        colors: ['#fecaca', '#f87171', '#991b1b']
+      },
       whiteToDarkPink: {
         name: 'White to Dark Pink',
         colors: ['#ffffff', '#fce7f3', '#f9a8d4', '#ec4899', '#be185d']

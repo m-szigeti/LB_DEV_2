@@ -90,7 +90,7 @@ function dataFile(name) {
 
 const JUNE17_FILES = {
     overall: {
-        governorate: dataFile('GOV_Overall_Vulnerability__from_dis_spatial.geojson'),
+        governorate: dataFile('GOV_Overall_Vulnerability.geojson'),
         district: dataFile('DIS_Overall_Vulnerability.geojson'),
         cadastre: dataFile('CAD_Overall_Vulnerability.geojson')
     },
@@ -1987,26 +1987,21 @@ function getScoreLayerQualitativeLabels(rangeLabels) {
 }
 
 function getChoroplethLegendLabels(layerId, labels) {
-    if (
+    const classCount = countScoreClassLabels(labels);
+    const qualitative = (
         layerId === 'svAdmin1Layer' ||
         layerId === 'svAdmin3Layer' ||
         layerId === 'svOverallTensionLayer' ||
         layerId === CUSTOM_OVERALL_LAYER_ID
-    ) {
-        return combineQualitativeAndRangeLabels(getScoreLayerQualitativeLabels(labels), labels);
-    }
-    if (layerId === 'svGenderLayer' || THEME_SUBINDICATOR_LAYER_IDS.includes(layerId)) {
-        return combineQualitativeAndRangeLabels(
-            getQualitativeClassLabels(countScoreClassLabels(labels)),
-            labels
-        );
-    }
-    return labels;
+    )
+        ? getScoreLayerQualitativeLabels(labels)
+        : getQualitativeClassLabels(classCount || THREE_CLASS_LEGEND_LABELS.length);
+    return combineQualitativeAndRangeLabels(qualitative, labels);
 }
 
 function buildOverallVulnerabilityLegendEntry(config, colorScheme, rawGeoJson, opacity = 1, rangeLabels = null) {
-    // Color-only mode paints the shared red ramp; keep the legend on that same
-    // ramp. Default mode uses the fixed 3-class blue overall ramp.
+    // Color-only mode uses the shared 3-class red ramp. Default mode uses the
+    // fixed 3-class blue overall ramp.
     const colorOnly = isColorOnlyMode();
     const ramp = getColorRamp(
         colorOnly
@@ -3633,7 +3628,7 @@ const SV_ICON_CADASTRE_POLYGON_MIN_ZOOM = 11;
 const SV_SERVICE_MARKER_SIZE_DEFAULT = 22;
 const SV_SERVICE_MARKER_SIZE_AGGREGATE = 32;
 const SV_SERVICE_MARKER_SIZE_UNCLUSTERED_CADASTRE = 26;
-const SV_SANDBOX_SINGLE_COLOR_RAMP_ID = 'whiteToDarkRed';
+const SV_SANDBOX_SINGLE_COLOR_RAMP_ID = 'whiteToDarkRed3';
 const SV_SANDBOX_SERVICE_SYMBOL_COLORS = ['#fecaca', '#f87171', '#991b1b'];
 const FOREST_FIRE_CLASS_COUNT = 3;
 const FOREST_FIRE_ICON_URLS = [
